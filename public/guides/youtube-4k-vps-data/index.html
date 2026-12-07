@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 VPS 看 YouTube 4K，每月要买多少流量？ | MediaUnlock</title>
+<meta name="description" content="用一段实际播放的流量估算 YouTube 4K 的月用量，再按 VPS 的出站计费、剩余额度和超量规则选档。以 AkileCloud 香港轻量云的 200G 和 1024G 为例，看看什么情况下值得升档。">
+<link rel="canonical" href="https://mediaunlock.github.io/guides/youtube-4k-vps-data/">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="wordmark" href="/" aria-label="MediaUnlock 首页"><span class="brand-mark" aria-hidden="true"></span>Media<span>Unlock</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>菜单</button>
+<nav class="main-nav" id="navigation" aria-label="主导航"><a href="/guides/" aria-current="true">选购指南</a><a href="/regions/">按地区选购</a><a href="/reviews/">套餐评测</a></nav>
+</div></header>
+<main id="main"><article class="wrap article article-with-contents">
+<nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/guides/">选购指南</a><span aria-hidden="true">/</span><span aria-current="page">用 VPS 看 YouTube 4K，每月要买多少流量？</span></nav>
+
+<header><h1>用 VPS 看 YouTube 4K，每月要买多少流量？</h1></header>
+<p class="disclosure">本文含联盟链接。通过这些链接购买时，本站可能获得佣金。<a href="/disclosure/">联盟推广披露</a></p><div class="article-columns">
+<nav class="article-contents" aria-label="文章目录">
+<details open><summary>本文目录</summary><ul><li><a href="#先测一段你平时看的-4k-视频">先测一段你平时看的 4K 视频</a></li><li><a href="#每天看一小时-怎么换算成月流量">每天看一小时，怎么换算成月流量？</a></li><li><a href="#vps-上看到的进出流量-哪部分会扣月包">VPS 上看到的进出流量，哪部分会扣月包？</a></li><li><a href="#200g-和-1024g-哪个档位适合你">200G 和 1024G，哪个档位适合你？</a></li><li><a href="#按用量选够用的档位">按用量选够用的档位</a></li><li><a href="#常见问题">常见问题</a><ul><li><a href="#4k-视频的连接速度能直接换算成每小时流量吗">4K 视频的连接速度能直接换算成每小时流量吗？</a></li><li><a href="#两台设备轮流看-流量要怎么算">两台设备轮流看，流量要怎么算？</a></li><li><a href="#流量用完-买更高速的套餐有帮助吗">流量用完，买更高速的套餐有帮助吗？</a></li></ul></li></ul></details>
+</nav>
+<div class="prose"><p>用 VPS 看 YouTube 4K，可以先测半小时的流量，换算成每小时用量，再乘以每月观看的小时数。假设半小时用 3 GB，每天看一小时，30 天就是 180 GB。</p>
+<p>选套餐时，还要加上其他用量。</p>
+<p>这个例子里，如果商家的计费记录也接近这个数字，200G 档留给其他用途的空间就不多了。你平时看什么视频、用哪台设备、每月看多久，都会影响该选哪一档。</p>
+<h2 id="先测一段你平时看的-4k-视频">先测一段你平时看的 4K 视频</h2>
+<p>用平时看 YouTube 的设备选一段常看的视频，播放前记下设备或路由器显示的网络用量。把画质设为 2160p，确认实际播放保持在这个分辨率。结束时再记一次读数，两次相减就是这段时间的流量增量。</p>
+<p>测试期间先暂停下载和云同步。如果用路由器统计，优先看这台观看设备的用量。家里其他设备也在上网时，整个路由器的总流量会把它们算进去。</p>
+<p>平时看的内容差别大，可以多测两段。比如你周中常看访谈，周末常看 4K 60 帧的体育视频，就分别记录两种视频的时长和用量。已经有 VPS 时，可以记下商家面板的计费用量，看看同一段播放实际扣了多少。</p>
+<h2 id="每天看一小时-怎么换算成月流量">每天看一小时，怎么换算成月流量？</h2>
+<p>把测到的流量除以测试时长，得到每小时用量，再乘以你预计一个月会看的小时数。测试时长用小时计算。半小时记作 0.5 小时。</p>
+<table>
+<thead>
+<tr>
+<th>假设用量</th>
+<th>怎么算</th>
+<th style="text-align:right">每月合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>半小时用 3 GB，每天看一小时</td>
+<td>3 GB ÷ 0.5 小时 × 30 小时</td>
+<td style="text-align:right">180 GB</td>
+</tr>
+<tr>
+<td>同一台 VPS 每月还有 40 GB 的其他计费用量</td>
+<td>180 GB ＋ 40 GB</td>
+<td style="text-align:right">220 GB</td>
+</tr>
+</tbody>
+</table>
+<p>表里的 3 GB 是演算用的假设。轮到你算时，把它换成自己的读数。两种视频测出来的用量差得多，就分别乘上各自的观看时长，再把两项相加。</p>
+<p>如果预估用量快碰到套餐上限，可以把假期多看的时长和其他设备的用量也算进去，看看用量偏高的月份还能剩多少。和额度比之前，把用量换成商家面板显示的同一单位。</p>
+<h2 id="vps-上看到的进出流量-哪部分会扣月包">VPS 上看到的进出流量，哪部分会扣月包？</h2>
+<p>视频经 VPS 转发时，传到 VPS 的数据属于入站，发给观看设备的数据属于出站。如果套餐只计出站，视频从 VPS 发往设备的流量就会扣额度。同一个套餐下，服务器向外发送的其他数据也要算进去。</p>
+<p>套餐按双向计费时，视频经过 VPS 的两段流量都会计入。有机器的话，优先对照商家面板的变化。若 VPS 只处理 DNS 查询，视频流量应按实际经过的连接统计。</p>
+<p>准备买新机器时，先查购买页扣哪一边、什么时候重置、用完怎么处理。页面没说明的项目，可以在付款前向商家确认。</p>
+<h2 id="200g-和-1024g-哪个档位适合你">200G 和 1024G，哪个档位适合你？</h2>
+<p>以 AkileCloud 香港轻量云为例，两档的标称峰值都是 30 Mbps。购买页说明按出站单向计费，额度用完后会自动停机，无法手动重置。买更高的流量档，主要是给每月用量留出更多空间。</p>
+<table>
+<thead>
+<tr>
+<th>香港轻量云档位</th>
+<th style="text-align:right">官网月付标价</th>
+<th style="text-align:right">月流量</th>
+<th style="text-align:right">标称峰值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1C-1G-20GB-200G</td>
+<td style="text-align:right">¥30.82</td>
+<td style="text-align:right">200G</td>
+<td style="text-align:right">30 Mbps</td>
+</tr>
+<tr>
+<td>1C-1G-40GB-1024G</td>
+<td style="text-align:right">¥51.98</td>
+<td style="text-align:right">1024G</td>
+<td style="text-align:right">30 Mbps</td>
+</tr>
+</tbody>
+</table>
+<p>把高用量日和其他用途都算进去后，结果仍低于 200G，我会先看低档。按前面的假设，总量已经到 220 GB，若这是按商家口径算出的用量，就需要比较额度更大的档位。</p>
+<p>预估月用量能控制在 1024G 内，能接受用完停机，也有办法验证常看时段的实际速度，可以把 1024G 档列入候选。</p>
+<p><strong>两档的具体 4K 播放表现还需要用自己的网络和设备验证。</strong> 30 Mbps 是峰值标注。遇到晚间缓冲或降画质时，先确认实际播放表现和线路情况，再决定要不要换套餐。</p>
+<p>选好档位后，可以从下方按钮进入 AkileCloud 注册页。再到轻量云购买页选「中国香港」，核对所选档位的库存和购买周期。</p>
+<aside class="merchant-card article-merchant-card">
+    <div class="merchant-copy">
+      
+      <p class="merchant-name"><strong>AkileCloud</strong></p>
+      <p class="merchant-description">香港轻量云按出站流量计费，额度用完后会停机。</p>
+    </div>
+    <div class="merchant-actions"><a class="primary-button" href="https://akile.ai/register?aff_code=0d391cae-0ab2-4193-b3d5-62f1533ad1aa" rel="sponsored">前往 AkileCloud 注册页 <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+<p>如果你正在比香港套餐，<a href="/regions/hong-kong/">香港流媒体 VPS 选购</a>列了不同流量档的计费口径和库存核对项。算好月用量后，可以直接对照。</p>
+<h2 id="按用量选够用的档位">按用量选够用的档位</h2>
+<p>下单前记下视频用量、其他用量和高用量月份的总量估算，再对照套餐怎么扣、什么时候重置。如果预估含余量的用量已经逼近上限，也要想一想这台 VPS 停机会不会影响你的其他用途。</p>
+<p>已经有 VPS 的话，可以用一周的账单记录回头检查估算。把看视频较多的一天和普通一天分开看，再用这个结果决定是否需要升档。</p>
+<p>还有流量却频繁缓冲时，可以按<a href="/guides/streaming-vps-buffering/">VPS 流媒体卡顿排查</a>先看高峰期的连接表现。</p>
+<section class="article-faq">
+<h2 id="常见问题">常见问题</h2>
+<div class="article-faq-item">
+<h3 id="4k-视频的连接速度能直接换算成每小时流量吗">4K 视频的连接速度能直接换算成每小时流量吗？</h3>
+<p>播放器显示的连接速度反映当时可以多快地接收数据。播放器缓冲时可能一口气下载几段视频，之后再等缓冲区消耗。直接把这个速率乘以一小时，会把间歇下载当成持续下载。</p>
+<p>估算时可以让视频按平时的方式播一段时间，再用累计用量除以时长。遇到频繁拖进度条或切视频的场景，可以另测一段，因为预先下载的部分也会扣流量。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="两台设备轮流看-流量要怎么算">两台设备轮流看，流量要怎么算？</h3>
+<p>分别用每台设备的每小时用量乘上观看时长，再加在一起。电视和电脑如果常用不同画质，可以各测一次。即使两台设备在同一时段播放，每台设备的观看时长也要算进去。</p>
+<p>如果用 VPS 面板读数，而且那段时间已经同时测了两台设备，就把面板的总增量算一次。后来加上备份等其他用途时，也要确认这部分是否已经包含在读数里。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="流量用完-买更高速的套餐有帮助吗">流量用完，买更高速的套餐有帮助吗？</h3>
+<p>额度用完后，先确认服务是被限速、暂停，还是可以加购流量。挑新套餐时查清恢复时间，尤其是同一台机器还运行着备份或其他任务的时候。</p>
+<p>如果每个月都提前用完，比较档位时优先看月配额。要是只在某个月超量，可以先回看当月有没有一次性的大下载，再决定是否长期付更高的月费。</p>
+</div>
+</section>
+</div>
+</div></article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>MediaUnlock <span>·</span> 流媒体 VPS 选购指南</p>
+<nav aria-label="站点信息"><a href="/disclosure/">联盟推广披露</a></nav>
+</div></footer>
+</body>
+</html>

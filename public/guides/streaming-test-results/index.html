@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>买了 VPS 怎么测流媒体解锁？我的常用检测教程 | MediaUnlock</title>
+<meta name="description" content="用 RegionRestrictionCheck 和 Check.Place 测 VPS 的流媒体访问，再用 Ping0 核对公网 IP。对照实测报告分清平台识别地区、首选 CDN 和 IP 定位，最后用目标片名试播。">
+<link rel="canonical" href="https://mediaunlock.github.io/guides/streaming-test-results/">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="wordmark" href="/" aria-label="MediaUnlock 首页"><span class="brand-mark" aria-hidden="true"></span>Media<span>Unlock</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>菜单</button>
+<nav class="main-nav" id="navigation" aria-label="主导航"><a href="/guides/" aria-current="true">选购指南</a><a href="/regions/">按地区选购</a><a href="/reviews/">套餐评测</a></nav>
+</div></header>
+<main id="main"><article class="wrap article article-with-contents">
+<nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/guides/">选购指南</a><span aria-hidden="true">/</span><span aria-current="page">买了 VPS 怎么测流媒体解锁？我的常用检测教程</span></nav>
+
+<header><h1>买了 VPS 怎么测流媒体解锁？我的常用检测教程</h1></header>
+<p class="disclosure">本文含联盟链接。通过这些链接购买时，本站可能获得佣金。<a href="/disclosure/">联盟推广披露</a></p><div class="article-columns">
+<nav class="article-contents" aria-label="文章目录">
+<details open><summary>本文目录</summary><ul><li><a href="#为什么买了-vps-要测流媒体解锁">为什么买了 VPS 要测流媒体解锁？</a></li><li><a href="#常见的几种检测方法">常见的几种检测方法</a></li><li><a href="#怎么测-vps-并看懂报告">怎么测 VPS 并看懂报告？</a><ul><li><a href="#用-regionrestrictioncheck-看平台状态">用 RegionRestrictionCheck 看平台状态</a></li><li><a href="#用-check-place-交叉核对平台和-ip-信息">用 Check.Place 交叉核对平台和 IP 信息</a></li><li><a href="#用-ping0-查询-vps-的公网-ip">用 Ping0 查询 VPS 的公网 IP</a></li></ul></li><li><a href="#选-vps-时-先看目标平台和地区">选 VPS 时，先看目标平台和地区</a></li><li><a href="#常见问题">常见问题</a><ul><li><a href="#为什么两种脚本给同一平台不同标签">为什么两种脚本给同一平台不同标签？</a></li><li><a href="#怎么单独测-ipv6">怎么单独测 IPv6？</a></li><li><a href="#怎么确认-ping0-查的是-vps">怎么确认 Ping0 查的是 VPS？</a></li><li><a href="#为什么检测通过却搜不到片名">为什么检测通过却搜不到片名？</a></li><li><a href="#一个平台探测失败要整份重测吗">一个平台探测失败要整份重测吗？</a></li><li><a href="#用商家提供的-dns-怎么测">用商家提供的 DNS 怎么测？</a></li><li><a href="#有同套餐的截图还要自己测吗">有同套餐的截图还要自己测吗？</a></li><li><a href="#换-ip-后怎么复测">换 IP 后怎么复测？</a></li></ul></li></ul></details>
+</nav>
+<div class="prose"><p>要测 VPS 的流媒体解锁情况，我会先登录机器跑脚本，找出自己关心的平台，记下状态、地区和 IPv4／IPv6。两份报告有出入时，再用 Ping0 查这台 VPS 的公网 IP。</p>
+<p>下面用同一台 VPS 的三份结果走一遍。</p>
+<h2 id="为什么买了-vps-要测流媒体解锁">为什么买了 VPS 要测流媒体解锁？</h2>
+<p>商家写的机房地区，告诉你 VPS 放在哪里。平台检测要回答的是这台机器发出的请求拿到了什么结果。</p>
+<p>我用一台 AkileCloud VPS 做检测时，Netflix 一行给出 <code>Yes (Region: MO)</code>，紧接着的首选 CDN 却显示 Hong Kong。如果你想知道 Netflix 识别到哪个地区，这两行里应该看哪个？</p>
+<p>判断平台认区时，先看 Netflix 自己那行的 <code>Region</code>。这里的 <code>MO</code> 指澳门。香港出现在首选 CDN 项里，它说的是这次检测显示的内容分发节点位置。要判断有没有测到目标地区，就看平台这一行。</p>
+<h2 id="常见的几种检测方法">常见的几种检测方法</h2>
+<p>只想知道一两个平台在这台 VPS 上的表现时，我会先跑 RegionRestrictionCheck。想看看另一套探测怎样标记同一平台，或者想顺手查几个 IP 数据库的结果，再用 Check.Place 的 IP 质量体检。</p>
+<p>手里只有公网 IP 时，可以直接用 Ping0 查归属。你可以按手上已有的信息选工具。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>什么时候用</th>
+<th>先看哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RegionRestrictionCheck</td>
+<td>登录 VPS 后快速检查目标平台</td>
+<td>平台状态、平台地区、IPv4／IPv6</td>
+</tr>
+<tr>
+<td>Check.Place IP 质量体检</td>
+<td>交叉核对平台探测和 IP 标签</td>
+<td>流媒体检测栏、IP 类型、数据库地区</td>
+</tr>
+<tr>
+<td>Ping0 网页查询</td>
+<td>单独核对 VPS 公网 IP 的归属</td>
+<td>查询目标、IP 位置、ASN、IDC 和广播 IP 标签</td>
+</tr>
+</tbody>
+</table>
+<p>刚拿到机器，可以先跑第一种。查到想看的平台后，再按报告里出现的问题选下一种。</p>
+<h2 id="怎么测-vps-并看懂报告">怎么测 VPS 并看懂报告？</h2>
+<h3 id="用-regionrestrictioncheck-看平台状态">用 RegionRestrictionCheck 看平台状态</h3>
+<p>先通过 SSH 登录你要测的 Linux VPS，在服务器的 Bash 终端里运行命令。机器需要有 Bash 和 curl。</p>
+<p>两种命令都会下载并执行脚本。运行前可到 GitHub 核对两个项目的「使用方法」，仓库分别是 <code>lmc999/RegionRestrictionCheck</code> 和 <code>xykt/ScriptMenu</code>。也先查看适用于你所在地区的服务条款，确认其中对自动访问的要求。</p>
+<pre><code class="language-bash">bash &lt;(curl -L -s check.unlock.media) -M 4
+</code></pre>
+<p><code>-M 4</code> 只测 IPv4。下面几行摘自我在 2026 年 2 月 24 日的检测记录。读你自己的报告时，先找到目标平台，再按状态决定下一步。</p>
+<table>
+<thead>
+<tr>
+<th>报告项目</th>
+<th>这次显示</th>
+<th>接下来做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netflix、Amazon Prime Video</td>
+<td><code>Yes (Region: MO)</code></td>
+<td>两项探测都返回澳门信号。用你的账号核对目标片名，再试播。</td>
+</tr>
+<tr>
+<td>Disney+</td>
+<td><code>No</code></td>
+<td>先确认测的是预期出口，再查所在地区的服务可用情况。</td>
+</tr>
+<tr>
+<td>DAZN</td>
+<td><code>Failed</code></td>
+<td>这次探测没完成。保留原结果，复查该项能否拿到有效响应。</td>
+</tr>
+<tr>
+<td>Netflix Preferred CDN</td>
+<td><code>Hong Kong</code></td>
+<td>这是脚本给出的首选 CDN 地点。要判断平台识别地区，回看 Netflix 的 <code>Region</code>。</td>
+</tr>
+</tbody>
+</table>
+<p>做完后把目标平台那一行连同地址族保存下来。复测时，<code>No</code> 表示该项给出了否定结果，<code>Failed</code> 则需要先确认探测能否完成。</p>
+<p><img src="/assets/images/cfd25d5cedddd1173e5dabe2.png" alt="RegionRestrictionCheck IPv4 实测截图，Netflix 和 Prime Video 显示 MO，Disney+ 显示 No，DAZN 显示 Failed，Netflix 首选 CDN 显示 Hong Kong" loading="lazy"></p>
+<h3 id="用-check-place-交叉核对平台和-ip-信息">用 Check.Place 交叉核对平台和 IP 信息</h3>
+<p>在同一台 VPS 上运行下面的命令。<code>-I</code> 会直接进入 IP 质量体检界面，按界面提示开始检测。想与前一份报告对照时，先确认读的是同一出口、同一地址族的结果。</p>
+<pre><code class="language-bash">bash &lt;(curl -Ls https://Check.Place) -I
+</code></pre>
+<p>在这台机器的报告里，Netflix 和 AmazonPV 均显示「解锁」，地区为 <code>MO</code>。Disney+ 则显示「待支持」，同时列出 <code>MO</code>。</p>
+<p>我会把「待支持」和前面脚本的 <code>No</code> 原样记下来。两款工具的判定口径不同，这组报告里只有第一份明确标了 IPv4。保留原标签和测试条件，下次才好复查。</p>
+<p>如果实际打开 Disney+ 时遇到错误 73，可以按 <a href="/guides/disney-plus-error-73/">Disney+ 错误 73 排查</a>分别检查服务地区和当前连接。</p>
+<p>往上看基础信息，IP 类型一行标了「广播 IP」。回到服务检测栏，另有一行叫「方式」，其中会看到「原生」。记报告时把行名也带上。你查同一 IP 的数据库标签时，要对照的是「IP 类型」这一行。</p>
+<p><img src="/assets/images/df93c37f45a3d633d3d5c92a.png" alt="Check.Place 实测截图节选，基础信息标记广播 IP，流媒体检测栏另有方式和地区" loading="lazy"></p>
+<h3 id="用-ping0-查询-vps-的公网-ip">用 Ping0 查询 VPS 的公网 IP</h3>
+<p>在浏览器里打开 Ping0，先核对页面上显示的查询目标。用自己的电脑打开网页时，页面可能先显示电脑当前的公网出口。</p>
+<p>要查 VPS，就从商家的实例面板确认待测的公网 IP，再把这个地址填到查询框，核对结果页显示的是同一个 IP。</p>
+<p>这次记录里，Ping0 将被查 IP 定位为澳门，ASN 显示 <code>AS61112</code>，页面还标了「IDC 机房 IP」和「广播 IP」。ASN 是自治系统编号，可以用来核对 IP 所在的网络。澳门则是这次网页查询给出的 IP 位置。</p>
+<p><img src="/assets/images/96ffd6d255d460e092f67adc.png" alt="Ping0 实测截图节选，IP 位置显示澳门，ASN 为 AS61112，类型显示 IDC 机房 IP 和广播 IP" loading="lazy"></p>
+<p>原始测评记录把这台 VPS 标为香港机房。Ping0 的澳门来自 IP 数据库，Netflix 的澳门来自脚本的平台探测，首选 CDN 的香港来自内容分发节点检测。即使两项都写澳门，复测时也要分别记录数据库和平台结果。</p>
+<p>能找到片名、也能开始播放，但画质反复下降或频繁缓冲时，接下来可以按<a href="/guides/streaming-vps-buffering/">VPS 流媒体卡顿排查</a>对照设备、时段和网络。</p>
+<h2 id="选-vps-时-先看目标平台和地区">选 VPS 时，先看目标平台和地区</h2>
+<p>验收时先跑平台检测，记下日期、地址族、状态和识别地区。遇到认区疑问，再用 Ping0 核对这次测试的公网 IP。</p>
+<p>在平台规则和订阅条件允许时，用常用设备试播目标片名。先核对播放器实际使用的公网出口是否跟刚才检测的一致。确认一致后，再记录能否开始播放、拖动进度条后能否继续播。</p>
+<p>有些设备查不到播放器走的出口。这种情况下，把设备的试播结果和 VPS 的脚本报告分别保存。</p>
+<p>如果你在比较澳门区的检测样本，可以从 AkileCloud 看起。这台机器的两份报告在 Netflix 和 Prime Video 上都给出了澳门信号。</p>
+<aside class="merchant-card article-merchant-card">
+    <div class="merchant-copy">
+      
+      <p class="merchant-name"><strong>AkileCloud</strong></p>
+      <p class="merchant-description">想核对日区，先向商家确认对应套餐的近期检测结果。到手后，用分配给你的实例复测目标平台。</p>
+    </div>
+    <div class="merchant-actions"><a class="primary-button" href="https://akile.ai/register?aff_code=0d391cae-0ab2-4193-b3d5-62f1533ad1aa" rel="sponsored">前往 AkileCloud 注册页 <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+<p>还在几款机器之间比较的话，可以用<a href="/guides/choose-streaming-vps/">流媒体 VPS 选购指南</a>把试播记录和月流量、续费价一起对照。</p>
+<section class="article-faq">
+<h2 id="常见问题">常见问题</h2>
+<div class="article-faq-item">
+<h3 id="为什么两种脚本给同一平台不同标签">为什么两种脚本给同一平台不同标签？</h3>
+<p>先对齐测试时间、公网出口和地址族，再看两边测的是不是同一个服务项目。一个工具可能只给出平台访问状态，另一个还会列出地区或细分标签。</p>
+<p>把两边的状态原样记下来。如果在同一条件下仍有出入，就用常用设备核对你关心的那项功能，例如搜索一个片名或打开播放页，再记录具体结果。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="怎么单独测-ipv6">怎么单独测 IPv6？</h3>
+<p>如果 VPS 有可用的 IPv6 出口，可以在同一台机器上把命令里的 <code>-M 4</code> 改成 <code>-M 6</code>，单独保存一次结果。没有可用的 IPv6 出口，就把这一栏标为未测。</p>
+<p>如果两条线路返回的地区不同，实播时再确认播放器走的是哪条。查不出实际地址族时，把试播结果和两份脚本结果分别记下来。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="怎么确认-ping0-查的是-vps">怎么确认 Ping0 查的是 VPS？</h3>
+<p>对照商家实例面板中的公网 IP 和 Ping0 结果页的查询目标。两者相同，这页字段才对应你要查的地址。</p>
+<p>如果手上只有内网地址，就先从测试报告或商家提供的信息确认该实例实际使用的公网出口，再查那个 IP。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="为什么检测通过却搜不到片名">为什么检测通过却搜不到片名？</h3>
+<p><code>Yes</code> 记录的是脚本在那次平台探测中的结果。目标节目能否在你的应用里搜到，还取决于平台在你所在地区提供的片库，以及你的订阅和账号设置。</p>
+<p>搜不到时，先核对该片是否在你所在地区的片库里，以及当前订阅是否包含它。能搜到却播不了时，记下播放器的错误提示，按对应报错继续查。</p>
+<p>如果实际上只搜得到自制剧，可以按<a href="/guides/netflix-only-originals/">Netflix 只能看自制剧的排查方法</a>用原片名换网对照。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="一个平台探测失败要整份重测吗">一个平台探测失败要整份重测吗？</h3>
+<p>先保留这份报告，其余平台的结果仍能作为这次的记录。如果工具支持单项复查，就在相同出口和地址族下先测失败项。</p>
+<p>如果需要重跑整份，只对照前后两次的失败行。再测仍失败，就记下原始提示和时间，检查从同一台 VPS 打开平台官网是否也报错。这样可以先判断问题是否只出现在脚本里。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="用商家提供的-dns-怎么测">用商家提供的 DNS 怎么测？</h3>
+<p>先记下测试环境正在用的 DNS 设置，再在这套设置下跑检测。否则，你很难判断脚本和播放器给出不同结果时，两边是否用了同一套网络配置。</p>
+<p>如果要核对 DNS 更改前后的差异，尽量保持 VPS、地址族和测试项目一致。两次报告分别标注设置和时间，复查时才找得到对应的一份。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="有同套餐的截图还要自己测吗">有同套餐的截图还要自己测吗？</h3>
+<p>要。买前可以请商家说明截图是哪天测的、用什么工具、走哪个地址族，并确认截图是否对应你要买的套餐。</p>
+<p>到手以后再用交付的实例跑一遍。同套餐的实例可能分到不同 IP，手上这台机器的结果才适合用来做验收记录。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="换-ip-后怎么复测">换 IP 后怎么复测？</h3>
+<p>旧报告适合拿来做对照，尤其是想知道哪几个平台在换 IP 前后出现变化时。保留旧的测试时间、地址族和平台输出就够了。</p>
+<p>用新 IP 复测目标平台。尽量沿用之前的工具、地址族和 DNS 设置，再用同一个片名试播，这样更容易看出哪些结果随着更换出口而变了。</p>
+</div>
+</section>
+</div>
+</div></article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>MediaUnlock <span>·</span> 流媒体 VPS 选购指南</p>
+<nav aria-label="站点信息"><a href="/disclosure/">联盟推广披露</a></nav>
+</div></footer>
+</body>
+</html>

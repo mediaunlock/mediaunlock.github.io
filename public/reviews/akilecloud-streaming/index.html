@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AkileCloud VPS 澳门 IP 实测：Netflix、Disney+ 等五平台检测 | MediaUnlock</title>
+<meta name="description" content="AkileCloud 一台出口 IP 被识别为澳门的 VPS，Netflix 和 Prime Video 检测返回澳门，Disney+ 未通过。查看五个平台的检测输出，以及 VPS 和家庭网络两侧的测速记录。">
+<link rel="canonical" href="https://mediaunlock.github.io/reviews/akilecloud-streaming/">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="wordmark" href="/" aria-label="MediaUnlock 首页"><span class="brand-mark" aria-hidden="true"></span>Media<span>Unlock</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>菜单</button>
+<nav class="main-nav" id="navigation" aria-label="主导航"><a href="/guides/">选购指南</a><a href="/regions/">按地区选购</a><a href="/reviews/" aria-current="true">套餐评测</a></nav>
+</div></header>
+<main id="main"><article class="wrap article article-with-contents">
+<nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/reviews/">套餐评测</a><span aria-hidden="true">/</span><span aria-current="page">AkileCloud VPS 澳门 IP 实测：Netflix、Disney+ 等五平台检测</span></nav>
+
+<header><h1>AkileCloud VPS 澳门 IP 实测：Netflix、Disney+ 等五平台检测</h1></header>
+<p class="disclosure">本文含联盟链接。通过这些链接购买时，本站可能获得佣金。<a href="/disclosure/">联盟推广披露</a></p><div class="article-columns">
+<nav class="article-contents" aria-label="文章目录">
+<details open><summary>本文目录</summary><ul><li><a href="#这次测的是哪一台-akilecloud-vps">这次测的是哪一台 AkileCloud VPS？</a><ul><li><a href="#原记录写香港机房-ip-查询显示澳门">原记录写香港机房，IP 查询显示澳门</a></li><li><a href="#这份记录能对应到哪个套餐">这份记录能对应到哪个套餐？</a></li></ul></li><li><a href="#各流媒体平台测出了什么">各流媒体平台测出了什么？</a><ul><li><a href="#netflix-和-prime-video-都返回澳门">Netflix 和 Prime Video 都返回澳门</a></li><li><a href="#五个平台的检测结果一览">五个平台的检测结果一览</a></li></ul></li><li><a href="#测速结果能说明播放会不会卡吗">测速结果能说明播放会不会卡吗？</a><ul><li><a href="#vps-测速和家里接收速度各测了哪一段">VPS 测速和家里接收速度各测了哪一段？</a></li><li><a href="#想看高清或-4k-还要怎么验">想看高清或 4K，还要怎么验？</a></li></ul></li><li><a href="#看完这次实测-买前要核对什么">看完这次实测，买前要核对什么？</a></li><li><a href="#常见问题">常见问题</a><ul><li><a href="#同一款-akilecloud-vps-换了-ip-要重新测哪些项目">同一款 AkileCloud VPS 换了 IP，要重新测哪些项目？</a></li><li><a href="#ipv4-测出来的流媒体结果能用来判断-ipv6-吗">IPv4 测出来的流媒体结果能用来判断 IPv6 吗？</a></li><li><a href="#tvbanywhere-返回可用-能用来判断其他-tvb-服务吗">TVBAnywhere+ 返回可用，能用来判断其他 TVB 服务吗？</a></li><li><a href="#youtube-premium-检测没通过-还能看普通-youtube-视频吗">YouTube Premium 检测没通过，还能看普通 YouTube 视频吗？</a></li><li><a href="#加智能-dns-能解决这次-disney-未通过的问题吗">加智能 DNS，能解决这次 Disney+ 未通过的问题吗？</a></li><li><a href="#手机能播-电视不能播-该先检查什么">手机能播，电视不能播，该先检查什么？</a></li><li><a href="#商家给了新的解锁截图-怎么判断和自己的套餐是不是同一个条件">商家给了新的解锁截图，怎么判断和自己的套餐是不是同一个条件？</a></li></ul></li></ul></details>
+</nav>
+<div class="prose"><p>这次 AkileCloud 澳门 VPS 实测用的是一台出口 IPv4 被识别为澳门的机器。<strong>Netflix 和 Prime Video 都返回澳门，Disney+ 未通过检测。</strong></p>
+<p>如果你想看澳门区 Netflix 或 Prime Video，可以用这份结果向商家询问近期记录。具体能不能看你要找的片名，还得实际点播。</p>
+<p>测试记录来自 2026 年 2 月 24 日。</p>
+<h2 id="这次测的是哪一台-akilecloud-vps">这次测的是哪一台 AkileCloud VPS？</h2>
+<h3 id="原记录写香港机房-ip-查询显示澳门">原记录写香港机房，IP 查询显示澳门</h3>
+<p>这台 VPS 的原始测评记录标注为香港机房，IP 查询页面把这台机器的公网地址识别为澳门，并标记为 IDC 机房 IP。本文标题里的「澳门」指这次查询看到的 IP 地区。</p>
+<p>买 VPS 时，可以分别问清机器所在的机房和出口 IP 被识别到的地区。前者帮你理解在哪里接入，后者是核对目标片库的线索。平台最终识别到什么地区，还要看各自的检测或点播结果。</p>
+<p><img src="/assets/images/192c84be9523cb4fdcc738f6.png" alt="AkileCloud 样本的 IP 查询结果显示澳门，类型为 IDC 机房 IP" loading="lazy"></p>
+<h3 id="这份记录能对应到哪个套餐">这份记录能对应到哪个套餐？</h3>
+<p>原始记录标注了 AkileCloud 和机房信息，缺少具体的套餐名称和档位。</p>
+<p>这篇评测只对应这一次、这一个出口 IPv4。你在商家页面看到候选套餐后，可以记下套餐名和节点，再请商家提供对应的近期检测。如果两份记录指向不同的 IP，买后也要用分给你的地址复测。</p>
+<h2 id="各流媒体平台测出了什么">各流媒体平台测出了什么？</h2>
+<h3 id="netflix-和-prime-video-都返回澳门">Netflix 和 Prime Video 都返回澳门</h3>
+<p>Netflix 和 Prime Video 在 IPv4 检测中都返回 <code>Yes (Region: MO)</code>。<code>MO</code> 指澳门。如果你找的是澳门区片库，这两行值得进一步核对。这份材料只记录了两项脚本返回。下一步是用账号找到自己想看的片名，点开确认能不能播。</p>
+<p>同一份报告还给出了香港首选 CDN。它说的是检测工具报告的内容分发节点位置。</p>
+<p>核对目标片库时，先看 <code>Region</code> 栏。</p>
+<h3 id="五个平台的检测结果一览">五个平台的检测结果一览</h3>
+<p>下面用同一轮 IPv4 脚本的输出做对照。先找你常看的平台，再看工具有没有返回地区。两项都有结果时，就可以带着平台和地区去问近期实播记录。</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>IPv4 检测返回</th>
+<th>识别地区</th>
+<th>这次结果能说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netflix</td>
+<td><code>Yes (Region: MO)</code></td>
+<td>澳门</td>
+<td>脚本通过，可进一步核对澳门区目标片名</td>
+</tr>
+<tr>
+<td>Prime Video</td>
+<td><code>Yes (Region: MO)</code></td>
+<td>澳门</td>
+<td>脚本通过，可进一步核对澳门区目标片名</td>
+</tr>
+<tr>
+<td>Disney+</td>
+<td><code>No</code></td>
+<td>未返回</td>
+<td>这轮脚本未通过</td>
+</tr>
+<tr>
+<td>TVBAnywhere+</td>
+<td><code>Yes</code></td>
+<td>未返回</td>
+<td>脚本对这项服务返回可用</td>
+</tr>
+<tr>
+<td>YouTube Premium</td>
+<td><code>No</code></td>
+<td>未返回</td>
+<td>这轮 Premium 检测未通过</td>
+</tr>
+</tbody>
+</table>
+<p>Disney+ 的另一份报告来自 IP 检测工具，给出的标签是「待支持」。下面这张图保留主脚本的原始返回，便于对照表格里的状态和地区。</p>
+<p><img src="/assets/images/a6bbac3a7a94879612bd1651.png" alt="流媒体检测脚本的五个平台返回及 Netflix 首选 CDN" loading="lazy"></p>
+<p>主要看 Disney+ 的话，先请商家提供对应套餐的近期点播记录。</p>
+<h2 id="测速结果能说明播放会不会卡吗">测速结果能说明播放会不会卡吗？</h2>
+<h3 id="vps-测速和家里接收速度各测了哪一段">VPS 测速和家里接收速度各测了哪一段？</h3>
+<p>Bench.sh 对香港测速点报告的上传是 <strong>1,046.03 Mbps</strong>，下载是 <strong>970.13 Mbps</strong>，延迟是 <strong>1.41 ms</strong>。这里测的是 VPS 和香港测速点之间的路径，下载读数对应测速点把数据发到 VPS。</p>
+<p><img src="/assets/images/77b620d71c44bd76bb75ab73.png" alt="Bench.sh 对香港测速点测得的上传、下载和延迟" loading="lazy"></p>
+<p>原记录另有一次家庭 100 Mbps 电信线路的 iperf3 反向测试。数据从 VPS 发往家里，接收端 10 秒平均 <strong>7.07 Mbps</strong>。这条记录回答的是当时那条家用线路从 VPS 接收数据的速度，适合和自己的观看条件对应着看。</p>
+<p><img src="/assets/images/b9d011dba1291e4771dccf6b.png" alt="家庭电信线路接收 VPS 数据的 iperf3 反向测试汇总" loading="lazy"></p>
+<p>这两次测试的接收端和路径都不同。如果你打算用家里的设备观看，优先在自己常用的网络和时段试播。一次十秒短测可以提示该查哪段连接，连续播放的表现还需要更长时间观察。</p>
+<h3 id="想看高清或-4k-还要怎么验">想看高清或 4K，还要怎么验？</h3>
+<p>用平时看视频的设备、网络和账号，打开一部真正想看的片。等画质稳定后，看看实际分辨率有没有到目标档位，再继续播放一段时间。留意画质是否反复掉档、快进后要等多久，以及高峰时段会不会频繁缓冲。</p>
+<p>播放器有统计面板时，再看分辨率、缓冲和掉帧。分辨率能告诉你这一刻播放到了哪档，缓冲和掉帧要结合播放过程看。有条件的话在常看的时段再试一次，结果更接近你日常使用时的表现。</p>
+<h2 id="看完这次实测-买前要核对什么">看完这次实测，买前要核对什么？</h2>
+<p>下单前，把想看的平台和片库写下来。商家给的测试记录要对应你考虑的套餐，才值得继续核对片名和实际播放。</p>
+<ul>
+<li><strong>想看澳门区 Netflix 或 Prime Video。</strong> 用本次结果当线索，问清当前套餐的出口地区，并找同一地区内目标片名的近期点播记录。</li>
+<li><strong>想看香港或日本片库。</strong> 请商家提供对应片库的结果。以平台的地区返回和代表片名为核对依据，测速点或首选 CDN 的位置单独记录。</li>
+<li><strong>主要看 Disney+。</strong> 这次未测到通过。先核对当前套餐在目标地区能否登录并打开正片，再决定要不要买。</li>
+</ul>
+<p>想继续比较 AkileCloud 的套餐，可以从下方注册入口进入。拿到商家提供的检测图后，先问清它对应哪个节点、是哪天测的。</p>
+<aside class="merchant-card article-merchant-card">
+    <div class="merchant-copy">
+      
+      <p class="merchant-name"><strong>AkileCloud</strong></p>
+      <p class="merchant-description">购买前先核对所选套餐的出口地区和近期播放记录。</p>
+    </div>
+    <div class="merchant-actions"><a class="primary-button" href="https://akile.ai/register?aff_code=0d391cae-0ab2-4193-b3d5-62f1533ad1aa" rel="sponsored">前往 AkileCloud 注册页 <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+<section class="article-faq">
+<h2 id="常见问题">常见问题</h2>
+<div class="article-faq-item">
+<h3 id="同一款-akilecloud-vps-换了-ip-要重新测哪些项目">同一款 AkileCloud VPS 换了 IP，要重新测哪些项目？</h3>
+<p>先用新 IP 查地区，再跑你关心的平台检测，最后点播目标片名。套餐名称相同，换了出口后也要用新地址重新确认。</p>
+<p>如果想知道究竟是哪一项变了，可以保持设备、账号和片名一致，再对比新旧 IP 的检测结果。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="ipv4-测出来的流媒体结果能用来判断-ipv6-吗">IPv4 测出来的流媒体结果能用来判断 IPv6 吗？</h3>
+<p>这次结果只适用于被测的 IPv4。如果设备也用 IPv6，就分别测两种地址，记录各自的地区和平台返回。</p>
+<p>例如 IPv4 检测通过、电视还是打不开目标片时，可以看看电视实际使用的地址族。若走 IPv6，就用那条连接复测。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="tvbanywhere-返回可用-能用来判断其他-tvb-服务吗">TVBAnywhere+ 返回可用，能用来判断其他 TVB 服务吗？</h3>
+<p>这次脚本测的是 TVBAnywhere+，可以把它的结果记在这个服务名下。</p>
+<p>想看其他 TVB 服务时，先确认节目所在的应用或网页，再点播目标节目。这样也能避免把能打开首页和能播放正片混成一项。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="youtube-premium-检测没通过-还能看普通-youtube-视频吗">YouTube Premium 检测没通过，还能看普通 YouTube 视频吗？</h3>
+<p>这轮脚本回答的是 Premium 检测。要知道普通视频能否播放，可以直接用常用设备点开一个视频。</p>
+<p>如果普通视频能播而你还想核对 4K，再选一个有 4K 版本的视频，查看播放器实际跑到的分辨率。画质和会员两项可以分别记录。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="加智能-dns-能解决这次-disney-未通过的问题吗">加智能 DNS，能解决这次 Disney+ 未通过的问题吗？</h3>
+<p>这份记录缺少同一台 VPS 更换 DNS 前后的对照，暂时无法用它判断 Disney+ 的结果会不会变。</p>
+<p>如果你拿到一份写着使用了额外 DNS 的测试记录，先确认它是否对应同一套餐和目标地区。用你打算使用的配置点播同一片名，才能检验实际观看结果。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="手机能播-电视不能播-该先检查什么">手机能播，电视不能播，该先检查什么？</h3>
+<p>先让手机和电视接上同一个网络，用同一账号打开同一个片名。记下哪台能播、哪台报错。</p>
+<p>如果只有电视打不开，再核对两台设备实际用的是不是同一个出口。如果出口一致，记下电视端报错，缩小到电视应用或播放条件继续查。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="商家给了新的解锁截图-怎么判断和自己的套餐是不是同一个条件">商家给了新的解锁截图，怎么判断和自己的套餐是不是同一个条件？</h3>
+<p>先问清截图日期和对应套餐，再核对节点、IPv4 或 IPv6，以及是否额外配置 DNS。这几项决定你能不能把它拿来对照自己考虑的套餐。</p>
+<p>确认条件相符后，再看截图展示的是脚本返回、选片页面还是正片播放。想核对一部片时，可以请对方提供片名和对应的点播结果。</p>
+</div>
+</section>
+</div>
+</div></article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>MediaUnlock <span>·</span> 流媒体 VPS 选购指南</p>
+<nav aria-label="站点信息"><a href="/disclosure/">联盟推广披露</a></nav>
+</div></footer>
+</body>
+</html>

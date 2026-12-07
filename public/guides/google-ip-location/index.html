@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS 送中是什么意思？为什么 Google 搜索会显示中国大陆？ | MediaUnlock</title>
+<meta name="description" content="在 Google 搜索页脚区分 IP 地址、设备位置和过往活动，再用同样的浏览器条件换出口复测。买 VPS 前问清「不送中」覆盖的服务、套餐和 IP，拿到地址后就能照着验收。">
+<link rel="canonical" href="https://mediaunlock.github.io/guides/google-ip-location/">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="wordmark" href="/" aria-label="MediaUnlock 首页"><span class="brand-mark" aria-hidden="true"></span>Media<span>Unlock</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>菜单</button>
+<nav class="main-nav" id="navigation" aria-label="主导航"><a href="/guides/" aria-current="true">选购指南</a><a href="/regions/">按地区选购</a><a href="/reviews/">套餐评测</a></nav>
+</div></header>
+<main id="main"><article class="wrap article article-with-contents">
+<nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/guides/">选购指南</a><span aria-hidden="true">/</span><span aria-current="page">VPS 送中是什么意思？为什么 Google 搜索会显示中国大陆？</span></nav>
+
+<header><h1>VPS 送中是什么意思？为什么 Google 搜索会显示中国大陆？</h1></header>
+<div class="article-columns">
+<nav class="article-contents" aria-label="文章目录">
+<details open><summary>本文目录</summary><ul><li><a href="#vps-送中是什么意思">VPS 送中是什么意思？</a></li><li><a href="#为什么-google-搜索会显示中国大陆">为什么 Google 搜索会显示中国大陆？</a></li><li><a href="#怎么确认自己的-vps-有没有送中">怎么确认自己的 VPS 有没有送中？</a></li><li><a href="#商家说的-不送中-怎么核实">商家说的「不送中」怎么核实？</a></li><li><a href="#判断是否送中-先看页脚的位置来源">判断是否送中，先看页脚的位置来源</a></li><li><a href="#常见问题">常见问题</a><ul><li><a href="#把-google-搜索地区改成美国-能证明-ip-定位变了吗">把 Google 搜索地区改成美国，能证明 IP 定位变了吗？</a></li><li><a href="#ip-查询网站都显示在海外-google-还会显示中国大陆吗">IP 查询网站都显示在海外，Google 还会显示中国大陆吗？</a></li><li><a href="#google-搜索没送中-netflix-就能看到目标片库吗">Google 搜索没送中，Netflix 就能看到目标片库吗？</a></li><li><a href="#google-搜索显示中文-就算送中吗">Google 搜索显示中文，就算送中吗？</a></li><li><a href="#同一台-vps-用-ipv4-和-ipv6-google-的定位可能不同吗">同一台 VPS 用 IPv4 和 IPv6，Google 的定位可能不同吗？</a></li><li><a href="#换了-ip-还需要重新检查送中吗">换了 IP，还需要重新检查送中吗？</a></li></ul></li></ul></details>
+</nav>
+<div class="prose"><p>你在 VPS 商品页看到「不送中」，买来试了一下，Google 搜索页脚却显示「中国大陆」。这里说的「送中」，指海外 VPS 的出口 IP 被 Google 搜索定位到中国大陆。</p>
+<p>想知道是不是 VPS 送中，先看页脚的位置来源。若注明来自 IP 地址，再确认这次搜索是否走了 VPS。</p>
+<h2 id="vps-送中是什么意思">VPS 送中是什么意思？</h2>
+<p>出口 IP 是网站收到请求时看到的公网地址。机房所在地是服务器实际放置的地方，Google 页脚则显示它为这次搜索判断的位置。</p>
+<p>假设你买的是东京机房的 VPS，确认这次搜索走的是它的出口 IP，Google 页脚却显示「中国大陆」，并注明来自 IP 地址。</p>
+<p>这时可以先说清楚你遇到的是什么问题。比如你在东京机房的 VPS 上搜索附近的店，Google 却可能按中国大陆的位置提供本地结果。你要核对的是搜索用的出口 IP 以及 Google 对这个地址的定位。</p>
+<p>这种情况下，可以把东京机房、实际使用的出口 IP 和 Google 显示的中国大陆分别记下来。商家拿到这些信息，就知道你测的是哪个地址、哪个服务。</p>
+<h2 id="为什么-google-搜索会显示中国大陆">为什么 Google 搜索会显示中国大陆？</h2>
+<p>Google 搜索会用多种线索判断位置。除了连接使用的 IP，设备提供的位置、过往活动和地点设置也可能影响判断。所以看到页脚写着「中国大陆」时，先找位置下方或旁边的来源说明，再决定查哪里。</p>
+<p><img src="/assets/images/4cadd220d0914bca10494ba5.png" alt="Google 搜索页脚显示美国加利福尼亚州库卡蒙格牧场市，位置来源标为 From your IP address" loading="lazy"></p>
+<p>这张截图的页脚显示的是美国加州，地名旁边的「From your IP address」表示位置来自 IP 地址。你看到其他地区时，也可以在同一处找位置来源，再对照下面的排查动作。</p>
+<table>
+<thead>
+<tr>
+<th>搜索页脚的观察</th>
+<th>指向的线索</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注明来自 IP 地址</td>
+<td>Google 依据这次连接的 IP 判断位置</td>
+<td>核对搜索请求是否确实经过 VPS，以及用的是哪个公网出口</td>
+</tr>
+<tr>
+<td>注明来自设备</td>
+<td>Google 使用了设备提供的位置</td>
+<td>检查浏览器是否允许 Google 获取位置，以及系统的位置服务是否开启</td>
+</tr>
+<tr>
+<td>注明来自过往活动</td>
+<td>搜索位置可能和当前会话里的过往活动有关</td>
+<td>保持网络和位置权限相同，再对照一次未登录会话</td>
+</tr>
+<tr>
+<td>只看到地区，没看到来源</td>
+<td>目前只能确认页面显示了哪个地区</td>
+<td>保存页脚，在相同条件下重查，留意来源说明是否出现</td>
+</tr>
+</tbody>
+</table>
+<p>比如你用手机连着 VPS 搜索，页脚显示中国大陆，来源写着「来自设备」。先检查浏览器允许哪些网站获取位置。如果调整了 Google 的位置权限，保持网络不变，再搜一次看看页脚来源有没有变化。</p>
+<p>页脚指向过往活动时，可以在同一网络换一个未登录会话再搜一遍。把登录状态和页脚来源一起记下来，因为未登录的那次也可能改用其他位置来源。</p>
+<p>两次复测如果用了不同来源，先把结果留在各自的测试记录里。想看某个 VPS 出口是否被定位到中国大陆，选两次都注明来自 IP 地址的结果来比较。</p>
+<h2 id="怎么确认自己的-vps-有没有送中">怎么确认自己的 VPS 有没有送中？</h2>
+<p>选一个你能确认公网出口的网络做对照。两次都用同一设备和浏览器，保持搜索词、登录状态和位置权限相同。这样才有机会看出位置差异是否跟着出口变化。</p>
+<ol>
+<li>用 VPS 访问 Google 搜索，记下页脚位置、来源和测试时间，最好保留截图。</li>
+<li>用同一浏览器查公网 IP，留作对照。</li>
+<li>只换到对照网络的出口，用同样的搜索词重复前两步。</li>
+</ol>
+<p>查 IP 的页面和 Google 搜索可能走不同出口，也可能分别走 IPv4 和 IPv6。可以对照分流设置或连接记录，确认两次访问用的是同一个公网地址。</p>
+<p>如果确认不了，就只记当时用的网络和 Google 页脚结果。等找到搜索请求实际用的地址，再把定位结果记到该 IP 名下。</p>
+<p>两次都注明位置来自 IP，只有走 VPS 时显示中国大陆，就可以把这组结果作为定位问题反馈给商家。两个出口都显示中国大陆时，可以再找一个已知出口对照。</p>
+<p>来源不同、没看到来源，或同一出口的结果前后不一致时，保留原始记录，按同样条件再测。</p>
+<p>反馈时可以把两次测试的时间、已确认的出口 IP 和页脚截图一并发给商家。发前遮盖账号、住址和其他与排查无关的个人信息。</p>
+<p>核对出口时，也可以用<a href="/guides/streaming-vps-ip-types/">原生 IP、家宽 IP 和机房 IP 指南</a>区分商家的交付标签和你实际查到的公网 IP。</p>
+<h2 id="商家说的-不送中-怎么核实">商家说的「不送中」怎么核实？</h2>
+<p>买之前，我会先问商家「不送中」具体指哪项服务。你在意的是 Google 搜索，就问得具体一点。这个套餐分配到的 IP，访问 Google 搜索时，按 IP 地址判断的位置是否会显示中国大陆？</p>
+<p>还得问清覆盖哪些地址。商家提供测试 IP 时，可以问它是否和实际分配的 IP 来自同一个地址池，以及宣传覆盖池里的哪些地址。</p>
+<p>把「不送中」当作购买条件的话，下单前也可以问清处理办法。比如实测结果和商品页不同，商家会先复查这一地址，还是能换一个 IP 让你测试？如果有申请时限，一并记在订单旁边。</p>
+<p>拿到 VPS 后，用上面的步骤检查实际使用的出口。若结果和答复有出入，把套餐、页脚来源和对照记录一起给商家，按购买前确认的处理办法沟通。</p>
+<h2 id="判断是否送中-先看页脚的位置来源">判断是否送中，先看页脚的位置来源</h2>
+<p>看到页脚显示中国大陆，先记下地区和来源。能确认来自 IP 时，再用同样的浏览器条件换出口复测。</p>
+<p>每次测试可以只留一行记录，依次填测试时间、网络、已确认的出口 IP、Google 显示的地区和位置来源。字段放在一起，下次就能直接拿来比。</p>
+<p>还在选购的话，把商家对服务、套餐及 IP 范围的答复和商品页留在一起。以后遇到同名套餐或商家更新说明时，可以翻出当时那份答复核对。</p>
+<p>已经买了，就从实际用的出口开始验收。需要反馈时，可以直接附上这两行复测记录，再用一句话写清楚哪次走了 VPS、哪次看到了中国大陆。</p>
+<section class="article-faq">
+<h2 id="常见问题">常见问题</h2>
+<div class="article-faq-item">
+<h3 id="把-google-搜索地区改成美国-能证明-ip-定位变了吗">把 Google 搜索地区改成美国，能证明 IP 定位变了吗？</h3>
+<p>不能。搜索地区是你希望 Google 按哪个地区提供搜索结果的偏好。改完设置后，搜索结果可能更符合你选的地区。</p>
+<p>核对 IP 定位时，可以保持这项偏好一致，再比较注明来自 IP 地址的页脚位置。这样前后比的是同一种位置来源。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="ip-查询网站都显示在海外-google-还会显示中国大陆吗">IP 查询网站都显示在海外，Google 还会显示中国大陆吗？</h3>
+<p>有可能。IP 查询网站与 Google 可能使用不同的定位资料，更新时点也可能不同。</p>
+<p>把查询网站给出的地区和查询时间留作对照。你要判断 Google 搜索是否把这个 IP 定位到中国大陆时，仍以 Google 页脚显示的地区和来源为依据。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="google-搜索没送中-netflix-就能看到目标片库吗">Google 搜索没送中，Netflix 就能看到目标片库吗？</h3>
+<p>还得在 Netflix 里验证。Google 页脚反映的是这一次搜索的位置判断。</p>
+<p>用你平时观看的设备和准备使用的出口，找一部你关心的片，实际试播一下。可以分别记下能否搜到、能否播放，方便判断问题出在哪一步。</p>
+<p>如果还想核对流媒体平台识别到的地区，可以按<a href="/guides/streaming-test-results/">VPS 流媒体检测教程</a>另做一次平台检测和试播。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="google-搜索显示中文-就算送中吗">Google 搜索显示中文，就算送中吗？</h3>
+<p>中文是界面语言。它和搜索页脚显示的地区各有自己的含义。</p>
+<p>如果你只看到界面变成中文，先拉到页脚看地区。看到中国大陆后，再看它是否注明来自 IP 地址。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="同一台-vps-用-ipv4-和-ipv6-google-的定位可能不同吗">同一台 VPS 用 IPv4 和 IPv6，Google 的定位可能不同吗？</h3>
+<p>可能。IPv4 和 IPv6 连接可以使用不同的公网地址，Google 按 IP 判断位置时，两种地址可能得到不同结果。</p>
+<p>在同一浏览器条件下分别测两种连接，记下每次实际用的是 IPv4 还是 IPv6，以及对应的公网地址和页脚。如果两次都注明来自 IP，就可以按地址比对。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="换了-ip-还需要重新检查送中吗">换了 IP，还需要重新检查送中吗？</h3>
+<p>需要。上一次的结果对应旧出口，拿到新地址后就可以按原条件复测。</p>
+<p>把新地址、测试时间、页脚地区和来源记在同一条记录里。如果是商家协助换的地址，用这条记录就能说明更换后的验收结果。</p>
+</div>
+</section>
+</div>
+</div></article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>MediaUnlock <span>·</span> 流媒体 VPS 选购指南</p>
+<nav aria-label="站点信息"><a href="/disclosure/">联盟推广披露</a></nav>
+</div></footer>
+</body>
+</html>
