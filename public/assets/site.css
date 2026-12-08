@@ -143,7 +143,16 @@ h3 { font-size: 1.16rem; }
 .article header { padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .breadcrumb { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; color: var(--muted); }
 .state { display: inline-block; padding: .2rem .55rem; margin-block: .7rem; background: #e5effc; color: #204671; border-radius: .3rem; font-size: .9rem; }
-.disclosure { background: var(--paper); padding: .8rem 1rem; border-left: 3px solid var(--blue); margin-top: 1.2rem; }
+.disclosure {
+  margin-block-start: 1.5rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: .92rem;
+  overflow-wrap: anywhere;
+}
 .prose { line-height: 1.85; overflow-wrap: anywhere; }
 .prose h2, .prose h3, .prose h4 { margin-block: 1.6em .5em; scroll-margin-top: 1rem; }
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose table { margin-block: 1em; }

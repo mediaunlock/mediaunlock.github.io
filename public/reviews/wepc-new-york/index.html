@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WePC 纽约 VPS 实测：Cogent IP 与美区平台检测 | MediaUnlock</title>
+<meta name="description" content="同一组 WePC Cogent IP 样本，四家数据库标为家宽，一家标为机房。对照美区平台的 IPv4 检测和家庭接收测速，了解买前该核对哪些交付和播放条件。">
+<link rel="canonical" href="https://mediaunlock.github.io/reviews/wepc-new-york/">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="wordmark" href="/" aria-label="MediaUnlock 首页"><span class="brand-mark" aria-hidden="true"></span>Media<span>Unlock</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>菜单</button>
+<nav class="main-nav" id="navigation" aria-label="主导航"><a href="/guides/">选购指南</a><a href="/regions/">按地区选购</a><a href="/reviews/" aria-current="true">套餐评测</a></nav>
+</div></header>
+<main id="main"><article class="wrap article article-with-contents">
+<nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/reviews/">套餐评测</a><span aria-hidden="true">/</span><span aria-current="page">WePC 纽约 VPS 实测：Cogent IP 与美区平台检测</span></nav>
+
+<header><h1>WePC 纽约 VPS 实测：Cogent IP 与美区平台检测</h1></header>
+<div class="article-columns">
+<nav class="article-contents" aria-label="文章目录">
+<details open><summary>本文目录</summary><ul><li><a href="#这次测的是哪一台-wepc-vps">这次测的是哪一台 WePC VPS？</a></li><li><a href="#netflix-和-disney-的检测返回了什么">Netflix 和 Disney+ 的检测返回了什么？</a></li><li><a href="#as174-和家宽标签能说明什么">AS174 和家宽标签能说明什么？</a></li><li><a href="#vps-节点测速和家庭接收怎么读">VPS 节点测速和家庭接收怎么读？</a></li><li><a href="#想买这类套餐-先向-wepc-核对什么">想买这类套餐，先向 WePC 核对什么？</a></li><li><a href="#常见问题">常见问题</a><ul><li><a href="#这次有没有测-hulu">这次有没有测 Hulu？</a></li><li><a href="#ipv6-能复用这份平台结果吗">IPv6 能复用这份平台结果吗？</a></li><li><a href="#这份结果能对应到现在卖的哪个套餐">这份结果能对应到现在卖的哪个套餐？</a></li></ul></li></ul></details>
+</nav>
+<div class="prose"><p>本文采用使用者提供的 WePC 纽约 VPS 历史测评记录，测试日期为 2026 年 8 月 11 日。当次 IPv4 检测里，Netflix、Disney+ 和 Prime Video 都返回美国。测速报告把样本的 IP 定位到纽约，网络归属为 Cogent AS174。</p>
+<p>素材没有这三家平台的正片试播记录。如果你正看 WePC 的纽约套餐，可以用这份检测记录确定要向商家核对的平台和 IP 条件。</p>
+<h2 id="这次测的是哪一台-wepc-vps">这次测的是哪一台 WePC VPS？</h2>
+<p>Bench.sh 报告显示 <code>New York City / US</code>，组织字段为 <code>AS174 Cogent Communications, LLC</code>。纽约是这份报告给出的 IP 查询位置，现有资料没有独立确认服务器所在机房的地址。</p>
+<p>这台样本运行在 KVM 上，系统显示 1 个 vCPU 和约 468 MiB 内存。当时 IPv4 在线，IPv6 离线。记录没有保留商品订单和准确档位，单靠系统看到的配置，无法把这个样本匹配到 WePC 现在出售的某款套餐。</p>
+<h2 id="netflix-和-disney-的检测返回了什么">Netflix 和 Disney+ 的检测返回了什么？</h2>
+<p>下表按当次 IPv4 脚本的原始字段整理。想核对某家平台，可以先看有没有地区值，再看脚本返回的状态。</p>
+<table>
+<thead>
+<tr>
+<th>平台或项目</th>
+<th>脚本返回</th>
+<th>读这项时注意什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netflix</td>
+<td>Yes（US）</td>
+<td>返回美国。首选 CDN 另列纽约。</td>
+</tr>
+<tr>
+<td>Disney+</td>
+<td>Yes（US）</td>
+<td>返回美国。</td>
+</tr>
+<tr>
+<td>Amazon Prime Video</td>
+<td>Yes（US）</td>
+<td>返回美国。</td>
+</tr>
+<tr>
+<td>YouTube Premium</td>
+<td>No</td>
+<td>这是付费服务项目的检测结果。</td>
+</tr>
+<tr>
+<td>TVBAnywhere+</td>
+<td>Yes</td>
+<td>这一项没有附地区字段。</td>
+</tr>
+<tr>
+<td>DAZN</td>
+<td>Failed</td>
+<td>探测失败，原记录未说明原因。</td>
+</tr>
+</tbody>
+</table>
+<p>YouTube 在同批记录里有三个不同的字段。Check.Place 的 YouTube <strong>地区</strong>返回中国，另一份报告的 <strong>YouTube Premium</strong> 项目返回 <code>No</code>，<strong>YouTube CDN</strong> 字段则显示芝加哥。</p>
+<p><img src="/assets/images/e8a9abeb32d9c673b8c87e0e.png" alt="IPv4 检测原始截图，Netflix、Disney+ 和 Prime Video 返回美国，YouTube Premium 为 No。" loading="lazy"></p>
+<p>芝加哥与 Netflix 的纽约首选 CDN 都是脚本记录的内容分发节点。Premium 的 <code>No</code> 只记录工具当次的状态，会员权益以 YouTube 服务与实际账号状况为准。即使工具返回 <code>Yes</code>，仍要核对你要看的正片。想知道怎么分别记录地区和实播，可以看<a href="/guides/streaming-test-results/">流媒体 VPS 检测教程</a>。</p>
+<h2 id="as174-和家宽标签能说明什么">AS174 和家宽标签能说明什么？</h2>
+<p>AS174 对应报告中的 Cogent 网络归属。再看 Check.Place 的「使用类型」，IPinfo、ipregistry、ipapi 和 AbuseIPDB 把同一地址标为家宽，IP2Location 把它标为机房。几家数据库给这一地址的分类并不一致。</p>
+<p>风险评分也有分歧。同一份报告里，IPQS 显示 94，归为高风险。ipapi 显示 0.00%，归为极低风险。两家的分值各有自己的口径，只能按原报告理解。要判断某个平台如何识别这条地址，优先看对应的平台检测。</p>
+<p><img src="/assets/images/3f2455b688e222a566958a0c.png" alt="Check.Place 原始截图显示 Cogent AS174、数据库使用类型和风险评分各自的结果。" loading="lazy"></p>
+<p>如果你的用途要求特定接入，向商家问清当前档位交付的是什么地址，能否提供同类交付的验证材料。单凭 Cogent 的组织字段和家宽标签，还少了确认实际接入方式的证据。要进一步分清这些说法，可以参考<a href="/guides/streaming-vps-ip-types/">原生 IP、家宽 IP 和机房 IP 的区别</a>。</p>
+<h2 id="vps-节点测速和家庭接收怎么读">VPS 节点测速和家庭接收怎么读？</h2>
+<p>Bench.sh 测的是 VPS 和各测速节点之间的路径。比如洛杉矶节点接近 200 Mbps，香港节点的上下行在 2 Mbps 左右。同一台机器到不同节点，读数会差很多。下表的上传和下载都从 VPS 一端看。</p>
+<table>
+<thead>
+<tr>
+<th>Bench.sh 节点</th>
+<th style="text-align:right">VPS 上传</th>
+<th style="text-align:right">VPS 下载</th>
+<th style="text-align:right">延迟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>洛杉矶</td>
+<td style="text-align:right">189.57 Mbps</td>
+<td style="text-align:right">196.86 Mbps</td>
+<td style="text-align:right">70.05 ms</td>
+</tr>
+<tr>
+<td>达拉斯</td>
+<td style="text-align:right">189.81 Mbps</td>
+<td style="text-align:right">156.11 Mbps</td>
+<td style="text-align:right">36.81 ms</td>
+</tr>
+<tr>
+<td>巴黎</td>
+<td style="text-align:right">189.16 Mbps</td>
+<td style="text-align:right">195.15 Mbps</td>
+<td style="text-align:right">72.51 ms</td>
+</tr>
+<tr>
+<td>香港</td>
+<td style="text-align:right">2.13 Mbps</td>
+<td style="text-align:right">1.91 Mbps</td>
+<td style="text-align:right">244.85 ms</td>
+</tr>
+<tr>
+<td>新加坡</td>
+<td style="text-align:right">65.57 Mbps</td>
+<td style="text-align:right">159.58 Mbps</td>
+<td style="text-align:right">224.85 ms</td>
+</tr>
+<tr>
+<td>东京</td>
+<td style="text-align:right">129.52 Mbps</td>
+<td style="text-align:right">186.26 Mbps</td>
+<td style="text-align:right">159.50 ms</td>
+</tr>
+</tbody>
+</table>
+<p>同批 Bench.sh 的苏州和宁波节点都显示测试失败。失败项没有可比较的速度，不能按 0 Mbps 算进节点对照。</p>
+<p><img src="/assets/images/475199a57f970ad9ad70a33a.png" alt="Bench.sh 原始测速截图，列出多个节点的上行、下行和延迟。" loading="lazy"></p>
+<p>另一项测试从 VPS 发数据，由一条标为 100 Mbps 的家庭电信线路接收。iperf3 两次约 10 秒的反向短测，接收值分别为 <strong>5.00 Mbps</strong> 和 <strong>21.1 Mbps</strong>。</p>
+<p><img src="/assets/images/52ffdf1e392094e7905434b1.png" alt="同一条电信家宽的两次反向短测，接收速度分别为 5.00 Mbps 和 21.1 Mbps。" loading="lazy"></p>
+<p>两次读数都对应当时那条家庭路径。短测还不足以判断速度为何变化，也不能用洛杉矶节点的下载读数估计家里看视频的画质。</p>
+<h2 id="想买这类套餐-先向-wepc-核对什么">想买这类套餐，先向 WePC 核对什么？</h2>
+<p>我会先问有没有对应的纽约 Cogent 档位，再核对付款周期、月流量和 IPv4 交付方式。如果主要为一部片选机器，可以问商家有没有用这个档位播放过正片的记录，哪天测的。如果对方只给平台检测，先问清试用、退款和换 IP 的条件。</p>
+<p>要在多个美国方向的套餐中选择，可以再看<a href="/regions/united-states/">美国流媒体 VPS 选购指南</a>，用当前档位、月流量与节目证据逐项对照。</p>
+<aside class="merchant-card article-merchant-card">
+    <div class="merchant-copy">
+      
+      <p class="merchant-name"><strong>WePC</strong></p>
+      <p class="merchant-description">查看当前在售套餐，向商家核对纽约 Cogent 档位、IP 交付、计费周期及试用或退款条件。</p>
+    </div>
+    <div class="merchant-actions"><a class="primary-button" href="https://wepc.au/aff.php?aff=553" rel="sponsored">前往 WePC <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+<section class="article-faq">
+<h2 id="常见问题">常见问题</h2>
+<div class="article-faq-item">
+<h3 id="这次有没有测-hulu">这次有没有测 Hulu？</h3>
+<p>原始记录没有列出 Hulu 的结果。如果 Hulu 是你选套餐的主要原因，询价时把它单独列出来，请商家说明当前档位有没有对应检测和节目播放记录。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="ipv6-能复用这份平台结果吗">IPv6 能复用这份平台结果吗？</h3>
+<p>测试时报告显示 IPv6 离线，表里的结果都对应 IPv4。如果你的播放设备实际通过 IPv6 访问，要另查这个地址族的地区和实播表现。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="这份结果能对应到现在卖的哪个套餐">这份结果能对应到现在卖的哪个套餐？</h3>
+<p>原记录没有订单和准确档位。可以带上测试日期、Cogent AS174 和报告中的纽约定位询问商家，看看有没有对应的在售档位及当前的交付条件。</p>
+</div>
+</section>
+</div>
+</div>
+<aside class="disclosure" aria-label="联盟推广说明"><p>本文含联盟链接。通过这些链接购买时，本站可能获得佣金。<a href="/disclosure/">联盟推广披露</a></p></aside></article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>MediaUnlock <span>·</span> 流媒体 VPS 选购指南</p>
+<nav aria-label="站点信息"><a href="/methodology/">MediaUnlock 流媒体 VPS 测试方法</a><a href="/disclosure/">联盟推广披露</a></nav>
+</div></footer>
+</body>
+</html>

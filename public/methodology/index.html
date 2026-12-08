@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediaUnlock 流媒体 VPS 测试方法 | MediaUnlock</title>
+<meta name="description" content="报告显示平台检测通过，先找目标节目有没有试播记录。用一个澳门出口样本分清地区识别、实际播放和测速，再按测试日期、地址族和网络条件判断结果能参考到哪一步。">
+<link rel="canonical" href="https://mediaunlock.github.io/methodology/">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="wordmark" href="/" aria-label="MediaUnlock 首页"><span class="brand-mark" aria-hidden="true"></span>Media<span>Unlock</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>菜单</button>
+<nav class="main-nav" id="navigation" aria-label="主导航"><a href="/guides/">选购指南</a><a href="/regions/">按地区选购</a><a href="/reviews/">套餐评测</a></nav>
+</div></header>
+<main id="main"><article class="wrap article article-with-contents">
+<nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">MediaUnlock 流媒体 VPS 测试方法</span></nav>
+
+<header><h1>MediaUnlock 流媒体 VPS 测试方法</h1></header>
+<div class="article-columns">
+<nav class="article-contents" aria-label="文章目录">
+<details open><summary>本文目录</summary><ul><li><a href="#每次测试会记下哪些条件">每次测试会记下哪些条件</a></li><li><a href="#检测通过后有没有试播">检测通过后有没有试播</a></li><li><a href="#测速数字对应哪一段网络">测速数字对应哪一段网络</a></li><li><a href="#怎样看测试日期和后续记录">怎样看测试日期和后续记录</a></li><li><a href="#常见问题">常见问题</a><ul><li><a href="#商家说能看-会和本站的实测放在一起吗">商家说能看，会和本站的实测放在一起吗？</a></li><li><a href="#为什么把截图中的完整-ip-遮住">为什么把截图中的完整 IP 遮住？</a></li><li><a href="#同一款-vps-换了-ipv6-还能参考原来的结果吗">同一款 VPS 换了 IPv6，还能参考原来的结果吗？</a></li></ul></li></ul></details>
+</nav>
+<div class="prose"><p>报告显示「检测通过」时，先找你想看的节目有没有试播记录。脚本返回的是当次检测结果。实际播放则要看试播了什么、用的哪台设备、走的是哪条网络。</p>
+<p>阅读本站评测时，先认清测试对应的样本和日期，再分别看地区识别、实际播放和测速。</p>
+<h2 id="每次测试会记下哪些条件">每次测试会记下哪些条件</h2>
+<p>看一条实测，先找商家、样本和测试日期。评测能确认套餐时，会标出名称和档位。测试工具、IPv4 或 IPv6、DNS 配置和播放设备也会按现有记录注明。历史资料缺了哪项，就把那项记为「未记录」。</p>
+<p>地区信息也要看它来自哪里。例如下面这份历史样本，出口 IP 查询显示澳门，Netflix 检测返回澳门，报告里的首选 CDN 却在香港。这些字段对应样本的不同信息。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>对应什么</th>
+<th>样例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机房地区</td>
+<td>VPS 所在的机房位置</td>
+<td>本例只引用出口和检测字段</td>
+</tr>
+<tr>
+<td>出口 IP 查询地区</td>
+<td>IP 查询工具给公网出口标注的地区</td>
+<td>澳门</td>
+</tr>
+<tr>
+<td>平台检测返回地区</td>
+<td>脚本记录的平台地区字段</td>
+<td>Netflix 返回澳门</td>
+</tr>
+<tr>
+<td>首选 CDN</td>
+<td>报告给出的内容分发节点位置</td>
+<td>Netflix 首选 CDN 为香港</td>
+</tr>
+</tbody>
+</table>
+<p>想看这些字段在原报告中怎样出现，可以对照<a href="/reviews/akilecloud-streaming/">澳门 IP 样本的五平台检测记录</a>。</p>
+<h2 id="检测通过后有没有试播">检测通过后有没有试播</h2>
+<p>脚本结果会保留平台原始状态。测试时用的是 IPv4 还是 IPv6，以及平台有没有返回地区，按材料里的记录注明。有些工具会对同一平台给出不同的标签。遇到这种情况，分别列出各自的返回和已知条件，让你看得出差异出在哪一项。</p>
+<p>2026 年 2 月 24 日的样本中，Netflix 和 Prime Video 的 IPv4 检测均返回澳门。这两项实播记为「未验证」。</p>
+<p>有实播记录时，会另外注明试播节目、设备，以及当次是否播上正片。</p>
+<p>你也可以用手里的设备核对想看的节目，具体操作见<a href="/guides/streaming-test-results/">流媒体 VPS 检测教程</a>。</p>
+<h2 id="测速数字对应哪一段网络">测速数字对应哪一段网络</h2>
+<p>一条测速结果要和它的两端、方向一起看。评测里的 VPS 到测速节点记录，反映的是当时那条路径的速度。测速节点往 VPS 发数据时，记录的是 VPS 的接收速度。</p>
+<p>同一份样本还有一次家庭线路接收 VPS 数据的短测。接收端换成了家里的设备，读数就对应另一条路径。要判断日常观看是否顺畅，还需要看常用网络和时段的播放记录，例如是否频繁缓冲或掉画质。</p>
+<h2 id="怎样看测试日期和后续记录">怎样看测试日期和后续记录</h2>
+<p>评测的发布日期是文章上线的时间。有日期的样本会单列测试日，方便你判断记录距今多久。历史结果仍可说明当时观察到了什么。要用它判断现在的情况，先看手里的套餐、出口地址或配置能否对上。</p>
+<p>如果有后续测试，记录会保留新日期和能够确认的条件。比如换过出口地址，就把换址后的结果单独列出来。这样你能分清是同一条件下再次观察，还是换了条件后得到另一份结果。</p>
+<section class="article-faq">
+<h2 id="常见问题">常见问题</h2>
+<div class="article-faq-item">
+<h3 id="商家说能看-会和本站的实测放在一起吗">商家说能看，会和本站的实测放在一起吗？</h3>
+<p>三类资料会分别标明来源。商家说明记录商家声称支持的平台和地区，第三方记录对应原作者的样本和条件。本站实测会说明当次样本的检测结果，有试播记录时再注明节目和播放条件。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="为什么把截图中的完整-ip-遮住">为什么把截图中的完整 IP 遮住？</h3>
+<p>公开截图保留读懂结果所需的地区、工具返回等字段，裁去完整公网 IP。你仍可以用测试日期、样本备注和地址族，把截图和评测里的记录对起来。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="同一款-vps-换了-ipv6-还能参考原来的结果吗">同一款 VPS 换了 IPv6，还能参考原来的结果吗？</h3>
+<p>可以把原记录当作 IPv4 的对照。换到 IPv6 后，实际走的出口和平台返回都可能不同。要判断 IPv6 的情况，单独看该地址族的检测结果和播放记录。</p>
+</div>
+</section>
+</div>
+</div>
+</article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>MediaUnlock <span>·</span> 流媒体 VPS 选购指南</p>
+<nav aria-label="站点信息"><a href="/methodology/">MediaUnlock 流媒体 VPS 测试方法</a><a href="/disclosure/">联盟推广披露</a></nav>
+</div></footer>
+</body>
+</html>

@@ -20,7 +20,7 @@
 <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/guides/">选购指南</a><span aria-hidden="true">/</span><span aria-current="page">买了 VPS 怎么测流媒体解锁？我的常用检测教程</span></nav>
 
 <header><h1>买了 VPS 怎么测流媒体解锁？我的常用检测教程</h1></header>
-<p class="disclosure">本文含联盟链接。通过这些链接购买时，本站可能获得佣金。<a href="/disclosure/">联盟推广披露</a></p><div class="article-columns">
+<div class="article-columns">
 <nav class="article-contents" aria-label="文章目录">
 <details open><summary>本文目录</summary><ul><li><a href="#为什么买了-vps-要测流媒体解锁">为什么买了 VPS 要测流媒体解锁？</a></li><li><a href="#常见的几种检测方法">常见的几种检测方法</a></li><li><a href="#怎么测-vps-并看懂报告">怎么测 VPS 并看懂报告？</a><ul><li><a href="#用-regionrestrictioncheck-看平台状态">用 RegionRestrictionCheck 看平台状态</a></li><li><a href="#用-check-place-交叉核对平台和-ip-信息">用 Check.Place 交叉核对平台和 IP 信息</a></li><li><a href="#用-ping0-查询-vps-的公网-ip">用 Ping0 查询 VPS 的公网 IP</a></li></ul></li><li><a href="#选-vps-时-先看目标平台和地区">选 VPS 时，先看目标平台和地区</a></li><li><a href="#常见问题">常见问题</a><ul><li><a href="#为什么两种脚本给同一平台不同标签">为什么两种脚本给同一平台不同标签？</a></li><li><a href="#怎么单独测-ipv6">怎么单独测 IPv6？</a></li><li><a href="#怎么确认-ping0-查的是-vps">怎么确认 Ping0 查的是 VPS？</a></li><li><a href="#为什么检测通过却搜不到片名">为什么检测通过却搜不到片名？</a></li><li><a href="#一个平台探测失败要整份重测吗">一个平台探测失败要整份重测吗？</a></li><li><a href="#用商家提供的-dns-怎么测">用商家提供的 DNS 怎么测？</a></li><li><a href="#有同套餐的截图还要自己测吗">有同套餐的截图还要自己测吗？</a></li><li><a href="#换-ip-后怎么复测">换 IP 后怎么复测？</a></li></ul></li></ul></details>
 </nav>
@@ -116,6 +116,7 @@
 <p><img src="/assets/images/96ffd6d255d460e092f67adc.png" alt="Ping0 实测截图节选，IP 位置显示澳门，ASN 为 AS61112，类型显示 IDC 机房 IP 和广播 IP" loading="lazy"></p>
 <p>原始测评记录把这台 VPS 标为香港机房。Ping0 的澳门来自 IP 数据库，Netflix 的澳门来自脚本的平台探测，首选 CDN 的香港来自内容分发节点检测。即使两项都写澳门，复测时也要分别记录数据库和平台结果。</p>
 <p>能找到片名、也能开始播放，但画质反复下降或频繁缓冲时，接下来可以按<a href="/guides/streaming-vps-buffering/">VPS 流媒体卡顿排查</a>对照设备、时段和网络。</p>
+<p>刚收到机器时，可以按<a href="/guides/setup-and-check/">VPS 到手验收指南</a>把这次试播结果和交付配置、面板用量一起记下来，并核对订单处理期限。</p>
 <h2 id="选-vps-时-先看目标平台和地区">选 VPS 时，先看目标平台和地区</h2>
 <p>验收时先跑平台检测，记下日期、地址族、状态和识别地区。遇到认区疑问，再用 Ping0 核对这次测试的公网 IP。</p>
 <p>在平台规则和订阅条件允许时，用常用设备试播目标片名。先核对播放器实际使用的公网出口是否跟刚才检测的一致。确认一致后，再记录能否开始播放、拖动进度条后能否继续播。</p>
@@ -176,10 +177,11 @@
 </div>
 </section>
 </div>
-</div></article></main>
+</div>
+<aside class="disclosure" aria-label="联盟推广说明"><p>本文含联盟链接。通过这些链接购买时，本站可能获得佣金。<a href="/disclosure/">联盟推广披露</a></p></aside></article></main>
 <footer class="site-footer"><div class="wrap footer-inner">
 <p>MediaUnlock <span>·</span> 流媒体 VPS 选购指南</p>
-<nav aria-label="站点信息"><a href="/disclosure/">联盟推广披露</a></nav>
+<nav aria-label="站点信息"><a href="/methodology/">MediaUnlock 流媒体 VPS 测试方法</a><a href="/disclosure/">联盟推广披露</a></nav>
 </div></footer>
 </body>
 </html>

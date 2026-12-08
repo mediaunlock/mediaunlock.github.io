@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPRaft 洛杉矶 VPS 实测：美区平台检测与网络表现 | MediaUnlock</title>
+<meta name="description" content="iPRaft 洛杉矶 VPS 的单台历史样本记录。比较 Netflix、Disney+、Prime Video 等五个平台的 IPv4 返回，读懂同城测速和地址分类，再核对正在看的档位。">
+<link rel="canonical" href="https://mediaunlock.github.io/reviews/ipraft-los-angeles/">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="wordmark" href="/" aria-label="MediaUnlock 首页"><span class="brand-mark" aria-hidden="true"></span>Media<span>Unlock</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>菜单</button>
+<nav class="main-nav" id="navigation" aria-label="主导航"><a href="/guides/">选购指南</a><a href="/regions/">按地区选购</a><a href="/reviews/" aria-current="true">套餐评测</a></nav>
+</div></header>
+<main id="main"><article class="wrap article article-with-contents">
+<nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/reviews/">套餐评测</a><span aria-hidden="true">/</span><span aria-current="page">iPRaft 洛杉矶 VPS 实测：美区平台检测与网络表现</span></nav>
+
+<header><h1>iPRaft 洛杉矶 VPS 实测：美区平台检测与网络表现</h1></header>
+<div class="article-columns">
+<nav class="article-contents" aria-label="文章目录">
+<details open><summary>本文目录</summary><ul><li><a href="#这次测的是哪台-ipraft-vps">这次测的是哪台 iPRaft VPS</a></li><li><a href="#美区平台检测结果">美区平台检测结果</a></li><li><a href="#这台样本的-ip-标签">这台样本的 IP 标签</a></li><li><a href="#洛杉矶同城测速能说明什么">洛杉矶同城测速能说明什么</a></li><li><a href="#买前要向-ipraft-核对什么">买前要向 iPRaft 核对什么</a></li><li><a href="#常见问题">常见问题</a><ul><li><a href="#报告能确认-netflix-的某部剧能播放吗">报告能确认 Netflix 的某部剧能播放吗？</a></li><li><a href="#使用-ipv6-时-还能参考这组结果吗">使用 IPv6 时，还能参考这组结果吗？</a></li><li><a href="#当前销售的套餐会拿到同一类-ip-吗">当前销售的套餐会拿到同一类 IP 吗？</a></li></ul></li></ul></details>
+</nav>
+<div class="prose"><p>读者提供的 2026 年 9 月 4 日原始记录显示，这台 iPRaft 洛杉矶 VPS 的 Netflix、Disney+ 和 Prime Video 检测都返回了美国区。VPS 与洛杉矶同城测速点之间的上传和下载都在 200 Mbps 左右。这是一台 IPv4 样本，记录里没有具体节目的正片试播。</p>
+<p>我会把这台机器的记录当作筛选美区流媒体候选的依据。决定是否下单前，再核对当前档位交付的地址、你想看的节目，以及自己常用的网络。</p>
+<h2 id="这次测的是哪台-ipraft-vps">这次测的是哪台 iPRaft VPS</h2>
+<p>记录里的机器采用 KVM，配有 1 个 vCPU 和约 1 GB 内存，Bench.sh 显示约 7.7 GB 磁盘容量。测试时 IPv4 在线，IPv6 离线。原始材料没有订单或具体套餐名，拿这份规格和在售型号比时，只能确认参数是否接近。</p>
+<p>Bench.sh 把样本定位到美国加州洛杉矶，这可以用来说明当时的 IP 定位。Netflix 返回的美国区和首选 CDN 是平台检测里的另外两个字段。机房的确切位置还需要对照交付资料。</p>
+<p><img src="/assets/images/d45ae3a7d27d14c6cd42f3a1.png" alt="Bench.sh 原始记录，显示这台样本的 1 核 CPU、内存与磁盘容量、IPv4 在线及 IPv6 离线状态。" loading="lazy"></p>
+<h2 id="美区平台检测结果">美区平台检测结果</h2>
+<p>两份工具报告都来自这台样本。Netflix、Disney+ 和 Prime Video 在两份报告里都被标为美国区。下表保留各工具写出的状态，把只有一个工具列出的结果也标出来。</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>IPv4 流媒体检测</th>
+<th>Check.Place</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netflix</td>
+<td>Yes（US）</td>
+<td>解锁（US）</td>
+</tr>
+<tr>
+<td>Disney+</td>
+<td>Yes（US）</td>
+<td>解锁（US）</td>
+</tr>
+<tr>
+<td>Prime Video</td>
+<td>Yes（US）</td>
+<td>解锁（US）</td>
+</tr>
+<tr>
+<td>YouTube Premium</td>
+<td>Yes（US）</td>
+<td>YouTube 字段为解锁（US）</td>
+</tr>
+<tr>
+<td>DAZN</td>
+<td>Yes（US）</td>
+<td>这份报告未列出</td>
+</tr>
+</tbody>
+</table>
+<p>Netflix 的首选 CDN 栏显示洛杉矶。YouTube Premium 返回美国区，同一次报告里的 YouTube CDN 查询却失败了。这两个字段各测一件事，查不到 CDN 时，仍可单独记录 Premium 的返回状态。</p>
+<p><img src="/assets/images/bda7beb2ab5321143e3bb563.png" alt="IPv4 平台检测原图，Netflix、Disney+、Prime Video、YouTube Premium 和 DAZN 均返回美国区。" loading="lazy"></p>
+<p>如果你是为了某一季剧选购，要再找对应片名的播放记录。本次材料也没有 Hulu 的检测结果。想分清「地区识别」「检测通过」与「实际试播」，可参考<a href="/guides/streaming-test-results/">流媒体 VPS 检测教程</a>。</p>
+<h2 id="这台样本的-ip-标签">这台样本的 IP 标签</h2>
+<p>Check.Place 把样本的自治系统列为 AS214483 FiberPower LLC。它引用的 MaxMind 数据显示，IP 的使用地和注册地都在美国，报告据此标为原生 IP。该字段可以帮助核对地址地区。</p>
+<p>看家宽标签时，还要看它写在哪一列。IPinfo 和 ipregistry 都把样本的使用类型列作家宽、公司类型列作商业。IP2Location 把使用类型列作商业、公司类型列作机房，ipapi 则把这两项都列为「其他」。</p>
+<p>若实际接入方式或双 ISP 交付会改变你的购买决定，付款前应让商家针对当前档位说明交付方式。</p>
+<p><img src="/assets/images/2ca071ff626bec512ab90f96.png" alt="Check.Place 的 IP 分类原图，显示美国注册地和使用地，以及不同数据库标注的家宽、商业和机房类别。" loading="lazy"></p>
+<h2 id="洛杉矶同城测速能说明什么">洛杉矶同城测速能说明什么</h2>
+<p>Bench.sh 以洛杉矶节点为对端，从 VPS 发出去的上传速度是 <strong>202.45 Mbps</strong>，VPS 从该节点接收的下载速度是 <strong>200.56 Mbps</strong>，时延 <strong>0.52 ms</strong>。这三个值对应测试时 VPS 与同城节点之间的路径。</p>
+<p><img src="/assets/images/257970cea9a6e722902aaf15.png" alt="洛杉矶同城测速，VPS 上传 202.45 Mbps，下载 200.56 Mbps，时延 0.52 毫秒。" loading="lazy"></p>
+<p>达拉斯和蒙特利尔两个测点的上传和下载仍都接近 200 Mbps。换到香港和东京，下载仍在 200 Mbps 左右，上传降到约 124–143 Mbps。下表的方向均以 VPS 为准。</p>
+<table>
+<thead>
+<tr>
+<th>测速节点</th>
+<th style="text-align:right">上传（Mbps）</th>
+<th style="text-align:right">下载（Mbps）</th>
+<th style="text-align:right">时延（ms）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>达拉斯</td>
+<td style="text-align:right">197.36</td>
+<td style="text-align:right">206.80</td>
+<td style="text-align:right">28.18</td>
+</tr>
+<tr>
+<td>蒙特利尔</td>
+<td style="text-align:right">191.80</td>
+<td style="text-align:right">202.33</td>
+<td style="text-align:right">61.41</td>
+</tr>
+<tr>
+<td>东京</td>
+<td style="text-align:right">124.36</td>
+<td style="text-align:right">206.87</td>
+<td style="text-align:right">108.26</td>
+</tr>
+<tr>
+<td>香港</td>
+<td style="text-align:right">142.74</td>
+<td style="text-align:right">204.28</td>
+<td style="text-align:right">166.78</td>
+</tr>
+</tbody>
+</table>
+<p>这些读数对应这台 VPS 当次到各测速点的路径。苏州和宁波未测出有效结果，家用线路只有测试命令，缺少吞吐数据。</p>
+<p>要判断自己看节目时会不会卡，还要用平时的设备和网络，在常看的时段验收。</p>
+<h2 id="买前要向-ipraft-核对什么">买前要向 iPRaft 核对什么</h2>
+<p>如果你主要关心美区 Netflix、Disney+ 或 Prime Video，这台样本可以让 iPRaft 进入候选。准备查套餐时，我会向商家问清三个问题。</p>
+<ul>
+<li>当前能买到哪一档，机房和 IPv4 如何交付？</li>
+<li>这个档位最近有哪些平台检测或试播记录，能对应你想看的节目吗？</li>
+<li>月流量如何计量，付款后的换地址或退款条件是什么？</li>
+</ul>
+<p>得到这些答复后，再按自己的月预算决定是否下单。要把它和其他商家一起比，可以回到<a href="/regions/united-states/">美国流媒体 VPS 选购指南</a>。</p>
+<aside class="merchant-card article-merchant-card">
+    <div class="merchant-copy">
+      
+      <p class="merchant-name"><strong>iPRaft</strong></p>
+      <p class="merchant-description">查当前套餐前，先准备要看的平台和节目，再核对该档的地址交付、月流量和售后条件。</p>
+    </div>
+    <div class="merchant-actions"><a class="primary-button" href="https://ipraft.com/r/04bd89" rel="sponsored">前往 iPRaft <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+<section class="article-faq">
+<h2 id="常见问题">常见问题</h2>
+<div class="article-faq-item">
+<h3 id="报告能确认-netflix-的某部剧能播放吗">报告能确认 Netflix 的某部剧能播放吗？</h3>
+<p>报告记录的是当时的 IPv4 平台探测和美国区返回。要确认某部剧，还需看对应账号与播放设备上是否能播出正片。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="使用-ipv6-时-还能参考这组结果吗">使用 IPv6 时，还能参考这组结果吗？</h3>
+<p>这组检测只覆盖 IPv4。样本测速时显示 IPv6 离线。若你的设备实际通过 IPv6 访问，播放和地区结果要按那条连接核验。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="当前销售的套餐会拿到同一类-ip-吗">当前销售的套餐会拿到同一类 IP 吗？</h3>
+<p>原始材料没有对应订单，无法匹配现售套餐。可以先查商家对你选的档位如何描述 IP 交付，再核对拿到的地址和近期平台结果。</p>
+</div>
+</section>
+</div>
+</div>
+<aside class="disclosure" aria-label="联盟推广说明"><p>本文含联盟链接。通过这些链接购买时，本站可能获得佣金。<a href="/disclosure/">联盟推广披露</a></p></aside></article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>MediaUnlock <span>·</span> 流媒体 VPS 选购指南</p>
+<nav aria-label="站点信息"><a href="/methodology/">MediaUnlock 流媒体 VPS 测试方法</a><a href="/disclosure/">联盟推广披露</a></nav>
+</div></footer>
+</body>
+</html>

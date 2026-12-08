@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丽萨主机美国 4837 VPS 实测：美区平台检测与家庭测速 | MediaUnlock</title>
+<meta name="description" content="美国 4837 VPS 在洛杉矶节点测得约 285 Mbps，家庭端短测接收 16.9 Mbps。文中解释两段测速的方向与条件，并列出 Netflix、Disney+ 等五项平台检测结果。">
+<link rel="canonical" href="https://mediaunlock.github.io/reviews/lisahost-us-dual-isp/">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="wordmark" href="/" aria-label="MediaUnlock 首页"><span class="brand-mark" aria-hidden="true"></span>Media<span>Unlock</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>菜单</button>
+<nav class="main-nav" id="navigation" aria-label="主导航"><a href="/guides/">选购指南</a><a href="/regions/">按地区选购</a><a href="/reviews/" aria-current="true">套餐评测</a></nav>
+</div></header>
+<main id="main"><article class="wrap article article-with-contents">
+<nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/reviews/">套餐评测</a><span aria-hidden="true">/</span><span aria-current="page">丽萨主机美国 4837 VPS 实测：美区平台检测与家庭测速</span></nav>
+
+<header><h1>丽萨主机美国 4837 VPS 实测：美区平台检测与家庭测速</h1></header>
+<div class="article-columns">
+<nav class="article-contents" aria-label="文章目录">
+<details open><summary>本文目录</summary><ul><li><a href="#这份记录测的是哪一台-4837-vps">这份记录测的是哪一台 4837 VPS？</a></li><li><a href="#netflix-disney-和-prime-video-返回了什么">Netflix、Disney+ 和 Prime Video 返回了什么？</a></li><li><a href="#测速点有约-285-mbps-家里能收到多少">测速点有约 285 Mbps，家里能收到多少？</a></li><li><a href="#看过检测和测速-买前还要核对什么">看过检测和测速，买前还要核对什么？</a></li><li><a href="#常见问题">常见问题</a><ul><li><a href="#这份报告能判断-hulu-吗">这份报告能判断 Hulu 吗？</a></li><li><a href="#同一款套餐换-ipv6-后-还能参考这次结果吗">同一款套餐换 IPv6 后，还能参考这次结果吗？</a></li><li><a href="#商家换了出口-ip-还可以照这份报告判断吗">商家换了出口 IP，还可以照这份报告判断吗？</a></li></ul></li></ul></details>
+</nav>
+<div class="prose"><p>2026 年 6 月 15 日，一台丽萨主机美国 4837 VPS 的 IPv4 检测中，Netflix、Disney+ 和 Prime Video 都返回美国。用户提供的同批记录还包括一次家庭测速：VPS 向一条 100 Mbps 电信家宽发送数据，家庭端在约 10 秒内平均接收 16.9 Mbps。</p>
+<p>想看某一部剧，买前还得核对在售档位和近期正片播放记录。这份原始材料没有实际点播记录。</p>
+<h2 id="这份记录测的是哪一台-4837-vps">这份记录测的是哪一台 4837 VPS？</h2>
+<p>原始记录的配置是 1 核、约 1 GB 内存和约 20 GB 磁盘，与丽萨主机美国 4837 基础版的公开规格相符。这份材料没附订单，所以具体订购档位仍需以成交记录确认。</p>
+<p>Bench.sh 查询的地区是洛杉矶，网络归属为 AS174 Cogent。回程另外用 Backtrace 抽测了北京、上海、广州和成都各自的电信、联通和移动节点。其中一轮的 12 个节点都返回了「联通 4837［普通线路］」，同批另外两轮都有节点测试超时。这里能确认的是脚本在这些节点和时段的记录。</p>
+<p>如果接入类型是你的选购条件，可以了解<a href="/guides/streaming-vps-ip-types/">原生 IP、家宽 IP 和机房 IP 的区别</a>，再向商家问清实际拿到的地址。</p>
+<h2 id="netflix-disney-和-prime-video-返回了什么">Netflix、Disney+ 和 Prime Video 返回了什么？</h2>
+<p>这次流媒体检测脚本在 VPS 上用 IPv4 运行。Netflix、Disney+ 和 Prime Video 的结果都有 US，原始输出中的 DAZN 和 YouTube Premium 也返回 US。表里保留当时的返回值。</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>IPv4 返回</th>
+<th>正片播放</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netflix</td>
+<td>Yes (Region: US)</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>Disney+</td>
+<td>Yes (Region: US)</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>Prime Video</td>
+<td>Yes (Region: US)</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>DAZN</td>
+<td>Yes (Region: US)</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>YouTube Premium</td>
+<td>Yes (Region: US)</td>
+<td>未验证</td>
+</tr>
+</tbody>
+</table>
+<p><img src="/assets/images/fa428cd21e68f4089e3f3728.png" alt="IPv4 流媒体脚本的原始输出，显示 Netflix、Disney+、Prime Video、DAZN 和 YouTube Premium 返回 US。" loading="lazy"></p>
+<p>报告把 Netflix 的首选 CDN 和 YouTube 的 CDN 都标为洛杉矶。这是脚本识别的内容分发节点位置，表中的 US 则是平台地区字段。</p>
+<p>想确认某一集能不能看，要找对应节目和设备的播放记录。手里已有机器时，可对照<a href="/guides/streaming-test-results/">流媒体 VPS 检测教程</a>读懂脚本报告，再在平台允许的范围内验证目标节目。</p>
+<h2 id="测速点有约-285-mbps-家里能收到多少">测速点有约 285 Mbps，家里能收到多少？</h2>
+<p>Bench.sh 测得的 285.32 Mbps 是洛杉矶测速节点向 VPS 发送数据时，VPS 收到的速度。同批资料还有一次反向 iPerf3 短测，由 VPS 向家庭设备发数据，接收端换成了一条 100 Mbps 电信家宽。</p>
+<table>
+<thead>
+<tr>
+<th>测试路径</th>
+<th>接收端读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>洛杉矶测速节点 → VPS</td>
+<td>285.32 Mbps</td>
+</tr>
+<tr>
+<td>VPS → 电信家宽</td>
+<td>16.9 Mbps，约 10 秒平均值</td>
+</tr>
+</tbody>
+</table>
+<p><img src="/assets/images/e22219e9b37de2ff78986991.png" alt="两段测速的接收端读数。洛杉矶测速节点到 VPS 为 285.32 Mbps，VPS 到电信家宽为 16.9 Mbps。" loading="lazy"></p>
+<p>这两项走的网络路径不同，接收数据的一端也换了，算两者的比例不能说明速度在哪一段损失。16.9 Mbps 能作为这条家庭线路在那次短测中的参考。想判断自己晚上看剧的画质和缓冲情况，要看常用网络、设备和实际观看时段里的正片表现。</p>
+<p>同一份 Bench.sh 报告还记录了多个节点的读数。表中的上传指 VPS 发往节点，下载指 VPS 从该节点接收。即使是同一台机器，同一轮里换个节点，读数也可能差很多。</p>
+<table>
+<thead>
+<tr>
+<th>测速节点</th>
+<th style="text-align:right">VPS 上传</th>
+<th style="text-align:right">VPS 下载</th>
+<th style="text-align:right">延迟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>洛杉矶</td>
+<td style="text-align:right">8,823.77 Mbps</td>
+<td style="text-align:right">285.32 Mbps</td>
+<td style="text-align:right">0.83 ms</td>
+</tr>
+<tr>
+<td>香港</td>
+<td style="text-align:right">4.77 Mbps</td>
+<td style="text-align:right">3.10 Mbps</td>
+<td style="text-align:right">216.54 ms</td>
+</tr>
+<tr>
+<td>新加坡</td>
+<td style="text-align:right">627.34 Mbps</td>
+<td style="text-align:right">308.41 Mbps</td>
+<td style="text-align:right">190.62 ms</td>
+</tr>
+</tbody>
+</table>
+<p><img src="/assets/images/519654cd220b99e182fccbe8.png" alt="Bench.sh 原始报告，显示样本位置、IPv4 和 IPv6 状态、各测速节点读数及测试时间。" loading="lazy"></p>
+<p>这些读数对应各自的测速节点。洛杉矶节点的 0.83 ms 只对应这次测速往返。想估计你那条家宽的观看体验，优先看从你自己的网络到这台机器的测量。</p>
+<h2 id="看过检测和测速-买前还要核对什么">看过检测和测速，买前还要核对什么？</h2>
+<p>如果你每月最多准备花 ¥70，主要看一部美区剧，可以把 4837 留在问询清单里。我会先拿片名和具体档位找商家核对，再看首笔付款和试用条件。</p>
+<ul>
+<li><strong>现售档位和账期</strong>。问清基础档能否订购、是否可按月计费，以及首笔实际付款。</li>
+<li><strong>近期播放记录</strong>。给出你想看的节目、季集和常用设备，问记录对应的具体档位、测试日期和地址族。</li>
+<li><strong>验收和处理条件</strong>。付款前确认可以怎样验收，以及申请退款或更换 IP 要满足什么条件。</li>
+</ul>
+<p>近期记录对不上节目，或者能买的档位超出预算，可以回到<a href="/regions/united-states/">美国流媒体 VPS 选购指南</a>找同用途的候选。</p>
+<aside class="merchant-card article-merchant-card">
+    <div class="merchant-copy">
+      
+      <p class="merchant-name"><strong>丽萨主机</strong></p>
+      <p class="merchant-description">想比较美国 4837 系列，可先在商家处核对在售档位及目标节目的验收条件。</p>
+    </div>
+    <div class="merchant-actions"><a class="primary-button" href="https://lisahost.com/aff.php?aff=2650" rel="sponsored">前往丽萨主机 <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+<section class="article-faq">
+<h2 id="常见问题">常见问题</h2>
+<div class="article-faq-item">
+<h3 id="这份报告能判断-hulu-吗">这份报告能判断 Hulu 吗？</h3>
+<p>原始平台检测表没有 Hulu 的结果。主要想看 Hulu 的话，买前按具体档位、节目和设备核对近期播放记录。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="同一款套餐换-ipv6-后-还能参考这次结果吗">同一款套餐换 IPv6 后，还能参考这次结果吗？</h3>
+<p>这台样本的网络报告显示 IPv6 离线，平台脚本跑的是 IPv4。如果你的设备实际通过 IPv6 连平台，就按 IPv6 查地区和播放条件，原来的 IPv4 结果留作对照。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="商家换了出口-ip-还可以照这份报告判断吗">商家换了出口 IP，还可以照这份报告判断吗？</h3>
+<p>旧结果可以用来对照当时识别到的地区。换地址后，按新地址检查平台地区，在你的设备上确认实际播放，并把新的测试日期单独记下来。</p>
+</div>
+</section>
+</div>
+</div>
+<aside class="disclosure" aria-label="联盟推广说明"><p>本文含联盟链接。通过这些链接购买时，本站可能获得佣金。<a href="/disclosure/">联盟推广披露</a></p></aside></article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>MediaUnlock <span>·</span> 流媒体 VPS 选购指南</p>
+<nav aria-label="站点信息"><a href="/methodology/">MediaUnlock 流媒体 VPS 测试方法</a><a href="/disclosure/">联盟推广披露</a></nav>
+</div></footer>
+</body>
+</html>

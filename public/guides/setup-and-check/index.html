@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>买了 VPS 后怎么验收？流媒体播放、流量与退款检查 | MediaUnlock</title>
+<meta name="description" content="收到 VPS 后对照原订单核对交付，用平时的设备试播并记录用量。遇到设备报错、地区提示或播放卡顿时，按症状复测，并在订单处理期限内准备好工单材料。">
+<link rel="canonical" href="https://mediaunlock.github.io/guides/setup-and-check/">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="wordmark" href="/" aria-label="MediaUnlock 首页"><span class="brand-mark" aria-hidden="true"></span>Media<span>Unlock</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>菜单</button>
+<nav class="main-nav" id="navigation" aria-label="主导航"><a href="/guides/" aria-current="true">选购指南</a><a href="/regions/">按地区选购</a><a href="/reviews/">套餐评测</a></nav>
+</div></header>
+<main id="main"><article class="wrap article article-with-contents">
+<nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/guides/">选购指南</a><span aria-hidden="true">/</span><span aria-current="page">买了 VPS 后怎么验收？流媒体播放、流量与退款检查</span></nav>
+
+<header><h1>买了 VPS 后怎么验收？流媒体播放、流量与退款检查</h1></header>
+<div class="article-columns">
+<nav class="article-contents" aria-label="文章目录">
+<details open><summary>本文目录</summary><ul><li><a href="#vps-刚交付-先核对什么">VPS 刚交付，先核对什么？</a></li><li><a href="#怎样确认常看的节目能正常播放">怎样确认常看的节目能正常播放？</a></li><li><a href="#怎么看这次试播用了多少流量">怎么看这次试播用了多少流量？</a></li><li><a href="#一项没通过-先查哪儿">一项没通过，先查哪儿？</a></li><li><a href="#什么时候该问商家能否退款">什么时候该问商家能否退款？</a></li><li><a href="#常见问题">常见问题</a><ul><li><a href="#检测通过了-还要播一次吗">检测通过了，还要播一次吗？</a></li><li><a href="#面板上的流量一直没动怎么办">面板上的流量一直没动怎么办？</a></li><li><a href="#申请换-ip-前要留哪些信息">申请换 IP 前要留哪些信息？</a></li><li><a href="#可以用网上的检测截图代替我的结果吗">可以用网上的检测截图代替我的结果吗？</a></li></ul></li></ul></details>
+</nav>
+<div class="prose"><p>收到 VPS 后，先对照原订单核对交付，再用平时的设备试播一部本来就能观看的节目，留下正常播放的对照。确认有流量经过这台 VPS 后，再看面板计量。交付对不上、管理入口持续打不开，或订单处理期限快到了，就先保存现有记录，联系原商家。</p>
+<h2 id="vps-刚交付-先核对什么">VPS 刚交付，先核对什么？</h2>
+<p>打开订单明细和服务商控制台，找到这次交付的实例。把下面几项抄到自己的验收记录里。资料有冲突时，记下订单和面板各自显示的内容，后面提交工单时可以直接对照。</p>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>到哪里看</th>
+<th>要记下什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实例与机房</td>
+<td>订单明细、实例概览</td>
+<td>套餐名、实例标识、交付地区</td>
+</tr>
+<tr>
+<td>系统和网络</td>
+<td>实例概览、网络设置</td>
+<td>系统版本、已分配的 IPv4 或 IPv6、当前实例状态</td>
+</tr>
+<tr>
+<td>月流量</td>
+<td>订单明细、用量面板</td>
+<td>额度、单位、统计周期、已用量</td>
+</tr>
+<tr>
+<td>处理窗口</td>
+<td>原订单及适用条款</td>
+<td>起算时间、截止时间及时区、工单入口</td>
+</tr>
+</tbody>
+</table>
+<p>先通过服务商的官方入口确认能管理这台机器。如果要根据该系统的文档做初始化，记下原来的设置、准备改什么，以及改错后怎样恢复。比如要调整连接设置，先确认控制台还进得去，再改一项，并检查原来的连接方式是否仍然可用。</p>
+<p>密码、私钥和验证码单独保存。工单截图里只保留排查所需的信息。</p>
+<h2 id="怎样确认常看的节目能正常播放">怎样确认常看的节目能正常播放？</h2>
+<p>先在平时的设备和已知正常的连接上，打开账号与平台允许观看的一部节目，播到正片。这次用来留正常播放的对照。记下节目、设备、应用或浏览器、播放时间，以及能否正常开播和维持常用画质。</p>
+<p>如果已有符合平台规则的使用方式，并能确认播放流量确实经过这台 VPS，再用同一个节目和设备做对照，记录两次各走哪条连接。路径无法确认时，保留正常播放记录，把「经 VPS 播放」标为「未测」。</p>
+<p>把检测结果和正片表现分开记。应用打开、工具返回地区、正片持续播放是三个不同的观察。需要核对检测输出时，可以照着<a href="/guides/streaming-test-results/">流媒体 VPS 检测教程</a>读报告。遇到地区或网络限制提示，先恢复正常连接，查当地的平台支持说明。提示仍在，就把错误码和出现时间记下来。</p>
+<h2 id="怎么看这次试播用了多少流量">怎么看这次试播用了多少流量？</h2>
+<p>先确认这段测试流量确实经过这台 VPS。只在平时的连接上试播，通常只能用来确认节目和设备是否正常。如果播放路径没经过 VPS 或无法确认，可以用你有权使用的测试文件在自己的设备与该实例间做一次传输，或用服务商提供的诊断确认计量。把结果记为「传输测试」，播放用量记为「未测」。</p>
+<p>测试前后各抄一次面板读数和时间。确认两次读数在同一个计量周期，核对上传和下载是否都计入，等面板更新后再算差值。期间有更新、备份或其他设备同时使用这台 VPS，把这些情况记在旁边，有需要再找条件更稳定的时间测。</p>
+<p>如果这次确实量到了经过 VPS 的播放流量，可以用观看时长和画质作参考，再对照平时每周的实际用量。把备份和其他用途也算进去，并留意额度是哪一天重置。若只做了传输测试，就用它看面板是否记账，月额度是否够用留待实际用量确认。</p>
+<p>按实际用途标记验收结果。已确认经过 VPS 且正常播放的条件，可以继续按同样方式观察用量。只做了正常连接对照和单独传输测试的，就先记为「交付已核对、经 VPS 播放未测」。</p>
+<h2 id="一项没通过-先查哪儿">一项没通过，先查哪儿？</h2>
+<p>先确定问题出现在哪一步。比如管理控制台能开、播放器却报错，就保留当前服务器配置，把设备、连接和报错按下面的顺序缩小范围。</p>
+<ul>
+<li>控制台进不去或实例状态异常。确认在正确的账号里打开了这笔订单，记录实例状态和错误提示，从原订单查交付进度或请支持核对。</li>
+<li>只有一台设备出问题。先把它恢复到已知正常的配置，再用同一账户、节目和网络对照另一台受支持设备。故障只跟着一台设备时，优先查该设备的应用与网络。</li>
+<li>平台显示地区或网络限制。回到正常连接，按当地官方帮助核对服务和节目可用性。保留错误码，供平台支持判断。</li>
+<li>正片能开，但常缓冲或画质忽高忽低。记录节目、设备和发生时段，接着做<a href="/guides/streaming-vps-buffering/">流媒体播放卡顿排查</a>。</li>
+</ul>
+<p>每次复测只改一个条件，并在同一条记录上补结果。这样如果要找支持，对方能看出问题在什么条件下出现，以及你已经核对过哪些环节。</p>
+<h2 id="什么时候该问商家能否退款">什么时候该问商家能否退款？</h2>
+<p>发现交付与订单约定不符，或管理入口一直无法使用，可以带着现有记录从订单内发工单。离截止时间很近时，先确认需要在哪个入口提交、以什么时间为准、是否还要主动申请。费用、处理资格和退款方式按这笔订单实际适用的条款核对。</p>
+<p>在工单里写订单号、套餐或实例标识、时间及时区、预期收到什么、实际看到什么，以及你已经做过的对照。附件可放裁去凭证的报错截图或用量读数。最后写清希望对方确认的事，例如能否纠正交付、是否适用换 IP，或当前订单是否符合退款条件。</p>
+<section class="article-faq">
+<h2 id="常见问题">常见问题</h2>
+<div class="article-faq-item">
+<h3 id="检测通过了-还要播一次吗">检测通过了，还要播一次吗？</h3>
+<p>要确认正片能不能播，选一部账号当前可观看的节目，在自己常用的设备上试播一次。记下当时的网络和画质，方便之后用同样条件复查。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="面板上的流量一直没动怎么办">面板上的流量一直没动怎么办？</h3>
+<p>先看面板的刷新说明、统计周期和显示单位。流量很少时，读数可能暂时看不出变化。把开始与结束的时间记下，等面板更新再比较，或者向服务商确认这项读数包含哪些流量。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="申请换-ip-前要留哪些信息">申请换 IP 前要留哪些信息？</h3>
+<p>先留当前地址族、出现问题的时间、已做的对照和错误提示，再从订单核对更换条件和费用。更换后按同设备、同节目和同画质复查，把结果另记一笔。服务商确实需要完整地址时，通过该订单的工单渠道提供。</p>
+</div>
+<div class="article-faq-item">
+<h3 id="可以用网上的检测截图代替我的结果吗">可以用网上的检测截图代替我的结果吗？</h3>
+<p>网上的记录适合参考该看哪些字段。自己这次的验收要对应当前实例、设备和测试时间。用截图留档时也记下测试条件，方便以后知道该按什么方式复现。</p>
+</div>
+</section>
+</div>
+</div>
+</article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>MediaUnlock <span>·</span> 流媒体 VPS 选购指南</p>
+<nav aria-label="站点信息"><a href="/methodology/">MediaUnlock 流媒体 VPS 测试方法</a><a href="/disclosure/">联盟推广披露</a></nav>
+</div></footer>
+</body>
+</html>
